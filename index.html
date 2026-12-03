@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B3D6E">
+<style>html,body{margin:0}body{font-size:14px}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+<title>Turismo Seguro Aracaju</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Source+Sans+3:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: no computador, apresentação à esquerda e o app num aparelho à direita; no celular, o app ocupa a tela. Identidade única azul e branco do Plano (sem tema escuro alternativo). */
+:root{
+  color-scheme:light;
+  --navy:#0A2A4D; --navy2:#0B3D6E; --ocean:#1E88C8; --sky:#36B4E0; --foam:#7FD3F0;
+  --ice:#E6F3FB; --mist:#F3F8FC; --paper:#FFFFFF; --ink:#1B2733; --muted:#5B6B7A; --line:#D3E2EE;
+  --sand:#E7D6B2; --land:#EEF3F7; --alert:#D9473E; --ok:#1F9D63; --warn:#E3A21A;
+  --stage:#DDE9F3;
+  --display:"Montserrat","Segoe UI",system-ui,sans-serif;
+  --text:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{background:var(--stage);color:var(--ink);font-family:var(--text);font-size:15px;line-height:1.45}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+
+.stage{min-height:100%;display:flex;align-items:center;justify-content:center;gap:56px;padding-block:32px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.intro{max-width:380px;min-width:0}
+.intro .tag{display:inline-block;font:800 11px var(--display);letter-spacing:.18em;text-transform:uppercase;color:var(--navy);background:var(--foam);padding:6px 10px;border-radius:4px}
+.intro h1{font:900 38px/1.05 var(--display);color:var(--navy);margin:16px 0 12px;text-wrap:balance}
+.intro p{color:#33475B;margin:0 0 12px;font-size:16px}
+.intro ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.intro li{display:flex;gap:10px;align-items:baseline;font-size:15px;color:#33475B}
+.intro li b{font:800 12px var(--display);color:var(--ocean);min-width:62px}
+.intro .note{margin-top:18px;font-size:13px;color:var(--muted);border-left:3px solid var(--sky);padding-left:10px}
+
+.phone{width:390px;height:800px;background:var(--paper);border-radius:46px;border:12px solid #0E1A28;box-shadow:0 30px 70px rgba(10,42,77,.35);
+  overflow:hidden;display:flex;flex-direction:column;position:relative;flex:none}
+@media (max-width:860px){
+  .stage{padding:0;display:block}
+  .intro{display:none}
+  .phone{width:100%;height:100%;min-height:100%;border:0;border-radius:0;box-shadow:none}
+  html,body{height:100%}
+}
+
+/* cabeçalho do app */
+.top{background:linear-gradient(150deg,#071F3B,var(--navy2) 70%,#0E5A9A);color:#fff;padding:18px 18px 16px;flex:none}
+.top-row{display:flex;align-items:center;gap:10px}
+.mark{width:34px;height:34px;flex:none}
+.app-name{line-height:1.1;min-width:0}
+.app-name b{display:block;font:800 15px var(--display)}
+.app-name span{font:700 10px var(--display);letter-spacing:.2em;color:var(--foam)}
+.langs{margin-left:auto;display:flex;background:rgba(255,255,255,.12);border-radius:20px;padding:3px}
+.langs button{border:0;background:transparent;color:#CFE6F5;font:800 11px var(--display);padding:5px 8px;border-radius:16px}
+.langs button[aria-pressed="true"]{background:#fff;color:var(--navy)}
+.proto{margin-top:12px;font:600 11px var(--display);color:#CFE6F5;display:flex;align-items:center;gap:6px}
+.proto i{width:7px;height:7px;border-radius:50%;background:var(--warn);display:inline-block}
+
+.screen{flex:1;overflow-y:auto;background:var(--mist);padding:16px 16px 22px}
+.screen h2{font:800 18px/1.2 var(--display);color:var(--navy);margin:2px 0 4px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+.label{font:800 10.5px var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--ocean);margin:18px 0 8px}
+
+/* barra inferior */
+.nav{flex:none;display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.nav button{border:0;background:none;padding:9px 2px 10px;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--muted);font:700 10.5px var(--display)}
+.nav button svg{width:22px;height:22px}
+.nav button[aria-current="page"]{color:var(--navy2)}
+.nav button[aria-current="page"] svg{color:var(--ocean)}
+.nav .sos-tab svg{color:var(--alert)}
+
+/* início */
+.sos{display:flex;align-items:center;gap:14px;width:100%;border:0;border-radius:16px;padding:14px 16px;background:var(--alert);color:#fff;text-align:left;box-shadow:0 8px 18px rgba(217,71,62,.28)}
+.sos .ring{width:48px;height:48px;border-radius:50%;background:#fff;color:var(--alert);display:flex;align-items:center;justify-content:center;font:900 13px var(--display);flex:none}
+.sos b{display:block;font:800 16px var(--display)}
+.sos span{font-size:13px;opacity:.92}
+.status{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:12px}
+.status .dot{width:10px;height:10px;border-radius:50%;background:var(--ok);flex:none;box-shadow:0 0 0 4px rgba(31,157,99,.15)}
+.status b{font:700 14px var(--display);color:var(--navy)}
+.status small{display:block;color:var(--muted);font-size:12.5px}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qbtn{border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px;text-align:left;display:flex;flex-direction:column;gap:6px;min-width:0}
+.qbtn svg{width:24px;height:24px;color:var(--ocean)}
+.qbtn b{font:700 13.5px var(--display);color:var(--navy)}
+.qbtn span{font-size:12.5px;color:var(--muted)}
+.tips{display:grid;gap:8px}
+.tip{background:#fff;border:1px solid var(--line);border-left:4px solid var(--sky);border-radius:0 12px 12px 0;padding:10px 12px;font-size:14px}
+.tip b{display:block;font:700 13px var(--display);color:var(--navy);margin-bottom:2px}
+
+/* mapa */
+.mapbox{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.mapbox svg{display:block;width:100%;height:auto}
+.pin{cursor:pointer}
+.pin circle.halo{fill:var(--sky);opacity:.18}
+.pin.on circle.halo{fill:var(--alert);opacity:.25}
+.pin .b{fill:var(--navy2);stroke:#fff;stroke-width:2}
+.pin.on .b{fill:var(--alert)}
+.pin text{font:800 9px var(--display);fill:#fff;pointer-events:none}
+.maplegend{font-size:11.5px;color:var(--muted);padding:6px 10px;border-top:1px solid var(--line);background:var(--mist)}
+.placecard{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.placecard header{background:var(--navy2);color:#fff;padding:10px 14px;display:flex;gap:10px;align-items:center}
+.placecard header span{width:24px;height:24px;border-radius:50%;background:var(--foam);color:var(--navy);display:flex;align-items:center;justify-content:center;font:900 12px var(--display);flex:none}
+.placecard header b{font:800 14.5px var(--display)}
+.placecard .pc-body{padding:12px 14px;display:grid;gap:8px}
+.placecard .pc-body p{margin:0}
+.risk{display:inline-flex;align-items:center;gap:6px;font:700 11.5px var(--display);border-radius:20px;padding:4px 10px;width:fit-content}
+.risk.r1{background:#E4F5EC;color:#14794A}.risk.r2{background:#FDF2DC;color:#8A5B00}
+.placecard .safe{background:var(--ice);border-radius:10px;padding:9px 11px;font-size:13.5px}
+.placecard .safe b{font:700 12px var(--display);color:var(--navy2)}
+.plist{display:grid;gap:6px;margin-top:12px}
+.plist button{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 10px;font:600 13.5px var(--display);color:var(--navy)}
+.plist button span{width:22px;height:22px;border-radius:50%;background:var(--navy2);color:#fff;display:flex;align-items:center;justify-content:center;font:800 11px var(--display);flex:none}
+.plist button[aria-pressed="true"]{border-color:var(--alert)}
+.plist button[aria-pressed="true"] span{background:var(--alert)}
+
+/* contatos */
+.contacts{display:grid;gap:8px}
+.contact{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.contact.hl{border-color:var(--alert);box-shadow:0 0 0 3px rgba(217,71,62,.15)}
+.num{font:900 22px/1 var(--display);color:var(--navy2);min-width:62px;font-variant-numeric:tabular-nums;user-select:all}
+.contact div{flex:1;min-width:0}
+.contact b{display:block;font:700 13.5px var(--display);color:var(--navy)}
+.contact small{color:var(--muted);font-size:12.5px}
+.call{border:0;background:var(--ocean);color:#fff;font:800 12px var(--display);padding:9px 12px;border-radius:10px;text-decoration:none;flex:none}
+.info{margin-top:12px;font-size:13px;color:var(--muted);background:#fff;border:1px dashed #9DC3E0;border-radius:12px;padding:10px 12px}
+
+/* alertar */
+.form{display:grid;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
+.form label{font:700 12.5px var(--display);color:var(--navy);display:grid;gap:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1px solid var(--line);background:var(--mist);border-radius:20px;padding:6px 11px;font:600 12.5px var(--display);color:var(--navy)}
+.chips button[aria-pressed="true"]{background:var(--navy2);border-color:var(--navy2);color:#fff}
+.form select,.form textarea{border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:var(--mist);font-family:var(--text);font-weight:400;font-size:14px;width:100%}
+.form textarea{min-height:76px;resize:vertical}
+.send{border:0;border-radius:12px;background:var(--navy2);color:#fff;font:800 14px var(--display);padding:12px}
+.send:disabled{opacity:.45;cursor:not-allowed}
+.emerg{display:flex;gap:10px;align-items:center;background:#FCE9E7;color:#8E231C;border-radius:12px;padding:10px 12px;font-size:13.5px;margin-bottom:12px}
+.emerg b{font:900 18px var(--display)}
+.done{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;text-align:left}
+.done .ok{width:44px;height:44px;border-radius:50%;background:#E4F5EC;color:var(--ok);display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.done h3{font:800 16px var(--display);color:var(--navy);margin:0 0 6px}
+.done p{margin:0 0 8px;font-size:14px}
+.done dl{margin:10px 0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:13.5px}
+.done dt{font:700 12px var(--display);color:var(--muted)}
+.done dd{margin:0}
+.ghost{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;font:700 13px var(--display);color:var(--navy2)}
+
+/* gestão */
+.example{display:inline-flex;gap:6px;align-items:center;font:700 11px var(--display);color:#8A5B00;background:#FDF2DC;border-radius:20px;padding:4px 10px;margin-bottom:12px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 12px;min-width:0}
+.kpi small{display:block;font:700 10.5px var(--display);letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.kpi b{display:block;font:900 22px/1.15 var(--display);color:var(--navy2);margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi span{font-size:12px;color:var(--muted)}
+.chart{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 12px 8px;margin-top:10px}
+.chart h3{font:700 13px var(--display);color:var(--navy);margin:0 0 8px}
+.bar{display:grid;grid-template-columns:110px 1fr 30px;gap:8px;align-items:center;font-size:12.5px;margin-bottom:7px}
+.bar i{display:block;height:10px;border-radius:5px;background:var(--ocean)}
+.bar .track{background:var(--ice);border-radius:5px}
+.bar em{font-style:normal;font:700 12px var(--display);color:var(--navy2);text-align:right;font-variant-numeric:tabular-nums}
+.dims{display:grid;gap:6px;margin-top:10px}
+.dim{display:flex;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:13px}
+.dim b{font:700 12.5px var(--display);color:var(--navy)}
+.pill{font:700 11px var(--display);border-radius:20px;padding:3px 9px;white-space:nowrap}
+.pill.g{background:#E4F5EC;color:#14794A}.pill.y{background:#FDF2DC;color:#8A5B00}
+@media (prefers-reduced-motion:no-preference){.screen{scroll-behavior:smooth}.qbtn,.plist button,.chips button{transition:border-color .15s,background .15s}}
+</style>
+</head>
+<body>
+
+
+<div class="stage">
+  <section class="intro" aria-label="Sobre o protótipo">
+    <span class="tag">Protótipo navegável</span>
+    <h1>Turismo Seguro Aracaju</h1>
+    <p>Aplicativo previsto no Eixo 4 (Tecnologia e Inovação) do Modelo Estrutural de Plano de Segurança Pública Turística para Aracaju/SE.</p>
+    <ul>
+      <li><b>Início</b>Situação do dia, dicas e acesso rápido</li>
+      <li><b>Mapa</b>Pontos turísticos com orientações de segurança</li>
+      <li><b>Contatos</b>Números oficiais de emergência</li>
+      <li><b>Alertar</b>Comunicação de situações de risco</li>
+      <li><b>Gestão</b>Painel de indicadores agregados do COSEGTUR</li>
+    </ul>
+    <p class="note">Demonstração. Nenhuma informação é enviada e os números do painel são fictícios. O aplicativo não substitui o 190 nem os demais serviços de emergência.</p>
+  </section>
+
+  <div class="phone" id="app">
+    <header class="top">
+      <div class="top-row">
+        <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 44s16-8 16-20V10L24 4 8 10v14c0 12 16 20 16 20z" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M13 25c3.5-2.5 7-2.5 11 0s7.5 2.5 11 0M13 31c3.5-2.5 7-2.5 11 0s7.5 2.5 11 0" fill="none" stroke="#7FD3F0" stroke-width="2.6" stroke-linecap="round"/><circle cx="24" cy="16" r="3.2" fill="#7FD3F0"/></svg>
+        <div class="app-name"><b>Turismo Seguro</b><span>ARACAJU</span></div>
+        <div class="langs" role="group" aria-label="Idioma">
+          <button type="button" data-lang="pt" aria-pressed="true">PT</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" data-lang="es" aria-pressed="false">ES</button>
+        </div>
+      </div>
+      <div class="proto"><i></i><span data-t="proto"></span></div>
+    </header>
+    <main class="screen" id="screen" tabindex="-1"></main>
+    <nav class="nav" aria-label="Navegação do aplicativo">
+      <button type="button" data-view="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span data-t="nav_home"></span></button>
+      <button type="button" data-view="mapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span data-t="nav_map"></span></button>
+      <button type="button" data-view="contatos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span data-t="nav_contacts"></span></button>
+      <button type="button" data-view="alertar" class="sos-tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg><span data-t="nav_alert"></span></button>
+      <button type="button" data-view="gestao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/></svg><span data-t="nav_panel"></span></button>
+    </nav>
+  </div>
+</div>
+
+<script>
+(function(){
+const T = {
+ pt:{proto:'Protótipo de demonstração',nav_home:'Início',nav_map:'Mapa',nav_contacts:'Contatos',nav_alert:'Alertar',nav_panel:'Gestão',
+  hello:'Bem-vindo a Aracaju',hello_sub:'Informações oficiais para você aproveitar a cidade com tranquilidade.',
+  sos_t:'Emergência',sos_s:'Ver números oficiais e ligar para o 190',
+  status_t:'Orla de Atalaia: movimento intenso hoje à noite',status_s:'Exemplo de aviso preventivo publicado pelo comitê',
+  quick:'Acesso rápido',q_map:'Mapa seguro',q_map_s:'Pontos turísticos e orientações',q_alert:'Comunicar risco',q_alert_s:'Informe uma situação',
+  q_contacts:'Contatos oficiais',q_contacts_s:'Polícia, bombeiros, SAMU',q_panel:'Indicadores',q_panel_s:'Painel do comitê',
+  tips:'Dicas do dia',
+  t1:'Celular e documentos',t1d:'Em áreas cheias, mantenha objetos de valor na frente do corpo e longe de bolsos traseiros.',
+  t2:'Praia com segurança',t2d:'Respeite as bandeiras de sinalização e evite entrar no mar depois de beber.',
+  t3:'Passeios náuticos',t3d:'Embarque só em embarcações regularizadas e use colete salva-vidas.',
+  map_t:'Mapa seguro',map_s:'Toque num ponto para ver orientações de segurança.',map_leg:'Mapa ilustrativo, fora de escala.',
+  risk1:'Movimento tranquilo',risk2:'Atenção redobrada à noite',safe:'Orientação de segurança',
+  c_t:'Contatos oficiais',c_s:'Números nacionais de emergência, válidos em todo o Brasil.',call:'Ligar',
+  c190:'Polícia Militar',c190s:'Crimes e situações de perigo',c193:'Corpo de Bombeiros',c193s:'Afogamento, incêndio, resgate',c192:'SAMU',c192s:'Urgência médica',
+  c153:'Guarda Municipal',c153s:'Espaços e patrimônio municipal',c181:'Disque-Denúncia',c181s:'Denúncia anônima',c180:'Central da Mulher',c180s:'Violência contra a mulher',
+  c_info:'Os contatos locais do Plano (policiamento turístico, delegacia especializada e atendimento ao turista) serão incluídos após validação pelos órgãos responsáveis.',
+  a_t:'Comunicar situação de risco',a_s:'Ajude o comitê a prevenir ocorrências nos pontos turísticos.',a_emerg:'Em emergência, ligue',
+  a_type:'O que aconteceu?',a_place:'Onde?',a_desc:'Descreva rapidamente (opcional)',a_ph:'Ex.: grupo abordando turistas perto da feirinha',
+  a_send:'Enviar alerta',ty1:'Furto ou roubo',ty2:'Golpe',ty3:'Pessoa perdida',ty4:'Acidente',ty5:'Iluminação ou estrutura',ty6:'Outro',
+  d_t:'Simulação concluída',d_p:'Neste protótipo nada foi enviado. No aplicativo real, o alerta seria encaminhado ao canal definido pelos órgãos responsáveis e contaria nos indicadores do comitê.',
+  d_type:'Situação',d_place:'Local',d_when:'Horário',d_new:'Comunicar outra situação',
+  g_t:'Painel de indicadores',g_s:'Dados agregados e anônimos para o COSEGTUR-Aracaju.',g_ex:'Números fictícios de demonstração',
+  k1:'Alertas no mês',k1s:'via aplicativo',k2:'Tempo de resposta',k2s:'média',k3:'Percepção de segurança',k3s:'nota dos turistas',k4:'Usuários ativos',k4s:'no mês',
+  ch_t:'Alertas por corredor turístico',dims:'Cinco dimensões de monitoramento',
+  dm1:'Resultados operacionais',dm2:'Percepção dos usuários',dm3:'Participação dos atores',dm4:'Uso das ferramentas tecnológicas',dm5:'Funcionamento da governança',
+  ontrack:'Dentro da meta',attention:'Em atenção'},
+ en:{proto:'Demonstration prototype',nav_home:'Home',nav_map:'Map',nav_contacts:'Contacts',nav_alert:'Report',nav_panel:'Panel',
+  hello:'Welcome to Aracaju',hello_sub:'Official information so you can enjoy the city with peace of mind.',
+  sos_t:'Emergency',sos_s:'See official numbers and call 190',
+  status_t:'Atalaia Beachfront: crowded tonight',status_s:'Example of a preventive notice from the committee',
+  quick:'Quick access',q_map:'Safety map',q_map_s:'Attractions and guidance',q_alert:'Report a risk',q_alert_s:'Tell us what happened',
+  q_contacts:'Official contacts',q_contacts_s:'Police, fire, ambulance',q_panel:'Indicators',q_panel_s:'Committee panel',
+  tips:'Tips for today',
+  t1:'Phone and documents',t1d:'In crowded areas, keep valuables in front of you and out of back pockets.',
+  t2:'Beach safety',t2d:'Follow the warning flags and do not swim after drinking.',
+  t3:'Boat tours',t3d:'Only board licensed boats and wear a life jacket.',
+  map_t:'Safety map',map_s:'Tap a point to see safety guidance.',map_leg:'Illustrative map, not to scale.',
+  risk1:'Calm',risk2:'Extra care at night',safe:'Safety guidance',
+  c_t:'Official contacts',c_s:'National emergency numbers, valid across Brazil.',call:'Call',
+  c190:'Military Police',c190s:'Crime and danger',c193:'Fire Department',c193s:'Drowning, fire, rescue',c192:'SAMU',c192s:'Medical emergency',
+  c153:'Municipal Guard',c153s:'City spaces and property',c181:'Crime Stoppers',c181s:'Anonymous tips',c180:'Women’s Helpline',c180s:'Violence against women',
+  c_info:'Local contacts from the Plan (tourist police, specialized police station and tourist assistance) will be added once the agencies validate them.',
+  a_t:'Report a risk situation',a_s:'Help the committee prevent incidents at tourist spots.',a_emerg:'In an emergency, call',
+  a_type:'What happened?',a_place:'Where?',a_desc:'Short description (optional)',a_ph:'E.g. group approaching tourists near the craft fair',
+  a_send:'Send report',ty1:'Theft or robbery',ty2:'Scam',ty3:'Lost person',ty4:'Accident',ty5:'Lighting or structure',ty6:'Other',
+  d_t:'Simulation complete',d_p:'Nothing was sent from this prototype. In the real app, the report would go to the channel set by the responsible agencies and count in the committee’s indicators.',
+  d_type:'Situation',d_place:'Place',d_when:'Time',d_new:'Report another situation',
+  g_t:'Indicators panel',g_s:'Aggregated, anonymous data for COSEGTUR-Aracaju.',g_ex:'Fictitious demo figures',
+  k1:'Reports this month',k1s:'through the app',k2:'Response time',k2s:'average',k3:'Perceived safety',k3s:'tourist rating',k4:'Active users',k4s:'this month',
+  ch_t:'Reports by tourist corridor',dims:'Five monitoring dimensions',
+  dm1:'Operational results',dm2:'User perception',dm3:'Stakeholder participation',dm4:'Use of technology tools',dm5:'Governance',
+  ontrack:'On target',attention:'Needs attention'},
+ es:{proto:'Prototipo de demostración',nav_home:'Inicio',nav_map:'Mapa',nav_contacts:'Contactos',nav_alert:'Alertar',nav_panel:'Gestión',
+  hello:'Bienvenido a Aracaju',hello_sub:'Información oficial para disfrutar la ciudad con tranquilidad.',
+  sos_t:'Emergencia',sos_s:'Ver números oficiales y llamar al 190',
+  status_t:'Orla de Atalaia: mucho movimiento esta noche',status_s:'Ejemplo de aviso preventivo del comité',
+  quick:'Acceso rápido',q_map:'Mapa seguro',q_map_s:'Atractivos y orientaciones',q_alert:'Comunicar riesgo',q_alert_s:'Informe una situación',
+  q_contacts:'Contactos oficiales',q_contacts_s:'Policía, bomberos, SAMU',q_panel:'Indicadores',q_panel_s:'Panel del comité',
+  tips:'Consejos del día',
+  t1:'Celular y documentos',t1d:'En lugares concurridos, lleve los objetos de valor al frente y fuera de los bolsillos traseros.',
+  t2:'Playa segura',t2d:'Respete las banderas de señalización y no entre al mar después de beber.',
+  t3:'Paseos en barco',t3d:'Suba solo a embarcaciones habilitadas y use chaleco salvavidas.',
+  map_t:'Mapa seguro',map_s:'Toque un punto para ver orientaciones de seguridad.',map_leg:'Mapa ilustrativo, sin escala.',
+  risk1:'Movimiento tranquilo',risk2:'Más atención por la noche',safe:'Orientación de seguridad',
+  c_t:'Contactos oficiales',c_s:'Números nacionales de emergencia, válidos en todo Brasil.',call:'Llamar',
+  c190:'Policía Militar',c190s:'Delitos y situaciones de peligro',c193:'Bomberos',c193s:'Ahogamiento, incendio, rescate',c192:'SAMU',c192s:'Urgencia médica',
+  c153:'Guardia Municipal',c153s:'Espacios y patrimonio municipal',c181:'Disque-Denúncia',c181s:'Denuncia anónima',c180:'Central de la Mujer',c180s:'Violencia contra la mujer',
+  c_info:'Los contactos locales del Plan (policía turística, comisaría especializada y atención al turista) se incluirán tras la validación de los órganos responsables.',
+  a_t:'Comunicar una situación de riesgo',a_s:'Ayude al comité a prevenir incidentes en los puntos turísticos.',a_emerg:'En emergencia, llame al',
+  a_type:'¿Qué pasó?',a_place:'¿Dónde?',a_desc:'Describa brevemente (opcional)',a_ph:'Ej.: grupo abordando turistas cerca de la feria',
+  a_send:'Enviar alerta',ty1:'Hurto o robo',ty2:'Estafa',ty3:'Persona perdida',ty4:'Accidente',ty5:'Iluminación o estructura',ty6:'Otro',
+  d_t:'Simulación concluida',d_p:'Este prototipo no envió nada. En la aplicación real, la alerta iría al canal definido por los órganos responsables y contaría en los indicadores del comité.',
+  d_type:'Situación',d_place:'Lugar',d_when:'Hora',d_new:'Comunicar otra situación',
+  g_t:'Panel de indicadores',g_s:'Datos agregados y anónimos para el COSEGTUR-Aracaju.',g_ex:'Cifras ficticias de demostración',
+  k1:'Alertas del mes',k1s:'por la aplicación',k2:'Tiempo de respuesta',k2s:'promedio',k3:'Percepción de seguridad',k3s:'nota de los turistas',k4:'Usuarios activos',k4s:'en el mes',
+  ch_t:'Alertas por corredor turístico',dims:'Cinco dimensiones de monitoreo',
+  dm1:'Resultados operativos',dm2:'Percepción de los usuarios',dm3:'Participación de los actores',dm4:'Uso de herramientas tecnológicas',dm5:'Funcionamiento de la gobernanza',
+  ontrack:'Dentro de la meta',attention:'En atención'}
+};
+
+const PLACES = [
+ {id:1,x:150,y:62,r:2,name:'Centro Histórico e Ponte do Imperador',
+  d:{pt:'Ponte do Imperador, Praça Fausto Cardoso e Palácio Olímpio Campos, às margens do Rio Sergipe.',en:'Emperor’s Pier, Fausto Cardoso Square and Olímpio Campos Palace, on the Sergipe River.',es:'Muelle del Emperador, Plaza Fausto Cardoso y Palacio Olímpio Campos, junto al río Sergipe.'},
+  s:{pt:'Prefira circular durante o dia e evite ruas vazias depois que o comércio fecha.',en:'Visit during the day and avoid empty streets after shops close.',es:'Prefiera recorrerlo de día y evite calles vacías cuando cierra el comercio.'}},
+ {id:2,x:118,y:92,r:2,name:'Mercados Centrais',
+  d:{pt:'Mercados Thales Ferraz, Antônio Franco e Maria Virgínia Leite Franco: artesanato e culinária sergipana.',en:'Thales Ferraz, Antônio Franco and Maria Virgínia Leite Franco markets: crafts and local food.',es:'Mercados Thales Ferraz, Antônio Franco y Maria Virgínia Leite Franco: artesanía y comida típica.'},
+  s:{pt:'Atenção a furtos em aglomerações. Pague com cartão ou Pix e guarde o celular.',en:'Watch for pickpockets in crowds. Pay by card or Pix and keep your phone away.',es:'Cuidado con hurtos en aglomeraciones. Pague con tarjeta o Pix y guarde el celular.'}},
+ {id:3,x:176,y:40,r:1,name:'Largo da Gente Sergipana',
+  d:{pt:'Esculturas gigantes de folguedos sergipanos na beira do rio, ao lado do Museu da Gente Sergipana.',en:'Giant sculptures of Sergipe folk traditions by the river, next to the Museu da Gente Sergipana.',es:'Esculturas gigantes de fiestas populares junto al río, al lado del Museu da Gente Sergipana.'},
+  s:{pt:'Ponto de fotos muito procurado. Fique atento a abordagens de vendedores e pedintes.',en:'Popular photo spot. Stay alert to street sellers approaching you.',es:'Lugar muy buscado para fotos. Atención a vendedores que se acercan.'}},
+ {id:4,x:224,y:198,r:2,name:'Orla de Atalaia e Arcos',
+  d:{pt:'Calçadão, Arcos da Orla, quadras esportivas, Feirinha de Artesanato e Centro de Cultura e Arte.',en:'Promenade, Beachfront Arches, sports courts, craft fair and arts center.',es:'Paseo marítimo, Arcos de la Orla, canchas, feria de artesanía y centro cultural.'},
+  s:{pt:'Use os trechos iluminados à noite e combine um ponto de encontro com o grupo.',en:'Stay on well-lit stretches at night and agree on a meeting point with your group.',es:'Use los tramos iluminados por la noche y acuerde un punto de encuentro con el grupo.'}},
+ {id:5,x:236,y:224,r:2,name:'Passarela do Caranguejo',
+  d:{pt:'Polo gastronômico com bares e restaurantes, movimentado à noite e nos fins de semana.',en:'Food and nightlife strip, busy at night and on weekends.',es:'Polo gastronómico con bares y restaurantes, concurrido de noche y los fines de semana.'},
+  s:{pt:'Chame transporte por aplicativo dentro do estabelecimento e confira a placa antes de entrar.',en:'Order your ride from inside the restaurant and check the plate before getting in.',es:'Pida el transporte desde el local y confirme la placa antes de subir.'}},
+ {id:6,x:204,y:300,r:1,name:'Orla Sul: Aruana e Robalo',
+  d:{pt:'Praias mais tranquilas, com barracas e áreas abertas ao longo da Rodovia José Sarney.',en:'Quieter beaches with kiosks and open stretches along the coastal road.',es:'Playas más tranquilas, con kioscos y áreas abiertas a lo largo de la carretera costera.'},
+  s:{pt:'Há trechos com pouca gente. Evite caminhar sozinho na areia ao anoitecer.',en:'Some stretches are empty. Avoid walking alone on the sand after dark.',es:'Hay tramos con poca gente. Evite caminar solo por la arena al anochecer.'}},
+ {id:7,x:150,y:378,r:1,name:'Orla do Pôr do Sol e Mosqueiro',
+  d:{pt:'Pôr do sol no Rio Vaza-Barris, saída de passeios de catamarã e turismo de natureza.',en:'Sunset on the Vaza-Barris River, catamaran tours and nature tourism.',es:'Puesta de sol en el río Vaza-Barris, paseos en catamarán y turismo de naturaleza.'},
+  s:{pt:'Use colete salva-vidas e confira se a embarcação é regularizada antes de embarcar.',en:'Wear a life jacket and check that the boat is licensed before boarding.',es:'Use chaleco salvavidas y confirme que la embarcación esté habilitada.'}}
+];
+
+const TYPES=['ty1','ty2','ty3','ty4','ty5','ty6'];
+const CORR=[['Orla de Atalaia',38],['Centro e Mercados',27],['Gastronômico e hoteleiro',19],['Orla do Pôr do Sol',9],['Orla Sul',7]];
+const ICON={
+ map:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+ alert:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>',
+ phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>',
+ chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/></svg>',
+ check:'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>'
+};
+
+let lang='pt', view='inicio', sel=4, hl=null, form={type:null,place:'4',desc:''}, sent=null;
+try{ const l=localStorage.getItem('tsa-lang'); if(l && T[l]) lang=l; }catch(e){}
+const t=k=>T[lang][k]||T.pt[k]||k;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const scr=document.getElementById('screen');
+
+function home(){
+ return `<h2>${t('hello')}</h2><p class="sub">${t('hello_sub')}</p>
+ <button class="sos" type="button" data-go="contatos" data-hl="190"><span class="ring">SOS</span><span><b>${t('sos_t')}</b><span>${t('sos_s')}</span></span></button>
+ <div class="status"><span class="dot"></span><div><b>${t('status_t')}</b><small>${t('status_s')}</small></div></div>
+ <div class="label">${t('quick')}</div>
+ <div class="quick">
+  <button class="qbtn" type="button" data-go="mapa">${ICON.map}<b>${t('q_map')}</b><span>${t('q_map_s')}</span></button>
+  <button class="qbtn" type="button" data-go="alertar">${ICON.alert}<b>${t('q_alert')}</b><span>${t('q_alert_s')}</span></button>
+  <button class="qbtn" type="button" data-go="contatos">${ICON.phone}<b>${t('q_contacts')}</b><span>${t('q_contacts_s')}</span></button>
+  <button class="qbtn" type="button" data-go="gestao">${ICON.chart}<b>${t('q_panel')}</b><span>${t('q_panel_s')}</span></button>
+ </div>
+ <div class="label">${t('tips')}</div>
+ <div class="tips">${['t1','t2','t3'].map(k=>`<div class="tip"><b>${t(k)}</b>${t(k+'d')}</div>`).join('')}</div>`;
+}
+
+function mapSvg(){
+ const pins=PLACES.map(p=>`<g class="pin${p.id===sel?' on':''}" data-pin="${p.id}" tabindex="0" role="button" aria-label="${esc(p.name)}" transform="translate(${p.x} ${p.y})">
+   <circle class="halo" r="14"/><circle class="b" r="9"/><text text-anchor="middle" y="3.2">${p.id}</text></g>`).join('');
+ return `<svg viewBox="0 0 300 410" role="img" aria-label="Mapa ilustrativo de Aracaju">
+  <rect width="300" height="410" fill="#BFE3F5"/>
+  <path d="M0 0 H168 C 172 30 186 52 196 80 C 206 112 214 150 226 186 C 238 222 246 250 238 286 C 230 322 214 346 196 366 C 180 382 170 392 168 410 H0Z" fill="#EEF3F7"/>
+  <path d="M168 0 C 172 30 186 52 196 80 C 206 112 214 150 226 186 C 238 222 246 250 238 286 C 230 322 214 346 196 366 C 180 382 170 392 168 410" fill="none" stroke="#E7D6B2" stroke-width="7"/>
+  <path d="M196 0 C 204 30 222 60 236 92 C 250 70 270 40 300 30 V0Z" fill="#EEF3F7" opacity=".85"/>
+  <path d="M0 360 C 60 352 120 366 168 394 L168 410 H0Z" fill="#BFE3F5"/>
+  <path d="M0 360 C 60 352 120 366 168 394" fill="none" stroke="#9FD3EE" stroke-width="2"/>
+  <g font-family="Montserrat,sans-serif" font-weight="700" font-size="8.5" fill="#5B6B7A">
+   <text x="200" y="18" transform="rotate(62 200 18)">Rio Sergipe</text>
+   <text x="252" y="150">Oceano</text><text x="252" y="161">Atlântico</text>
+   <text x="18" y="398">Rio Vaza-Barris</text>
+   <text x="240" y="40" fill="#7B8B9A">Barra dos</text><text x="240" y="50" fill="#7B8B9A">Coqueiros</text>
+  </g>
+  <g fill="#C9D6E2"><rect x="70" y="50" width="40" height="26" rx="3"/><rect x="44" y="120" width="70" height="40" rx="3"/><rect x="110" y="160" width="60" height="40" rx="3"/><rect x="60" y="220" width="80" height="44" rx="3"/></g>
+  <path d="M140 40 C 160 120 190 170 214 210 C 220 250 214 300 190 360" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  ${pins}</svg>`;
+}
+function mapView(){
+ const p=PLACES.find(x=>x.id===sel);
+ return `<h2>${t('map_t')}</h2><p class="sub">${t('map_s')}</p>
+ <div class="mapbox">${mapSvg()}<div class="maplegend">${t('map_leg')}</div></div>
+ <div class="placecard" aria-live="polite"><header><span>${p.id}</span><b>${esc(p.name)}</b></header>
+  <div class="pc-body"><span class="risk r${p.r}">${t(p.r===1?'risk1':'risk2')}</span><p>${p.d[lang]}</p>
+  <div class="safe"><b>${t('safe')}</b><br>${p.s[lang]}</div></div></div>
+ <div class="plist">${PLACES.map(x=>`<button type="button" data-pin="${x.id}" aria-pressed="${x.id===sel}"><span>${x.id}</span>${esc(x.name)}</button>`).join('')}</div>`;
+}
+
+function contacts(){
+ const L=['190','193','192','153','181','180'];
+ return `<h2>${t('c_t')}</h2><p class="sub">${t('c_s')}</p><div class="contacts">${L.map(n=>`<div class="contact${hl===n?' hl':''}"><span class="num">${n}</span><div><b>${t('c'+n)}</b><small>${t('c'+n+'s')}</small></div><a class="call" href="tel:${n}">${t('call')}</a></div>`).join('')}</div>
+ <p class="info">${t('c_info')}</p>`;
+}
+
+function alertView(){
+ if(sent){
+  const p=PLACES.find(x=>String(x.id)===sent.place);
+  return `<div class="emerg"><span>${t('a_emerg')}</span><b>190</b></div><div class="done"><div class="ok">${ICON.check}</div><h3>${t('d_t')}</h3><p>${t('d_p')}</p>
+  <dl><dt>${t('d_type')}</dt><dd>${t(sent.type)}</dd><dt>${t('d_place')}</dt><dd>${esc(p.name)}</dd><dt>${t('d_when')}</dt><dd>${sent.time}</dd></dl>
+  <button class="ghost" type="button" id="again">${t('d_new')}</button></div>`;
+ }
+ return `<h2>${t('a_t')}</h2><p class="sub">${t('a_s')}</p>
+ <div class="emerg"><span>${t('a_emerg')}</span><b>190</b></div>
+ <form class="form" id="f" novalidate>
+  <div role="group" aria-labelledby="tylab"><span id="tylab" style="font:700 12.5px var(--display);color:var(--navy)">${t('a_type')}</span><div class="chips" style="margin-top:6px">${TYPES.map(k=>`<button type="button" data-type="${k}" aria-pressed="${form.type===k}">${t(k)}</button>`).join('')}</div></div>
+  <label for="place">${t('a_place')}<select id="place">${PLACES.map(p=>`<option value="${p.id}"${String(p.id)===form.place?' selected':''}>${esc(p.name)}</option>`).join('')}</select></label>
+  <label for="desc">${t('a_desc')}<textarea id="desc" maxlength="280" placeholder="${esc(t('a_ph'))}">${esc(form.desc)}</textarea></label>
+  <button class="send" type="submit" ${form.type?'':'disabled'}>${t('a_send')}</button>
+ </form>`;
+}
+
+function panel(){
+ const max=Math.max(...CORR.map(c=>c[1]));
+ const dims=[['dm1','g'],['dm2','g'],['dm3','y'],['dm4','g'],['dm5','y']];
+ return `<h2>${t('g_t')}</h2><p class="sub">${t('g_s')}</p><span class="example">● ${t('g_ex')}</span>
+ <div class="kpis">
+  <div class="kpi"><small>${t('k1')}</small><b>100</b><span>${t('k1s')}</span></div>
+  <div class="kpi"><small>${t('k2')}</small><b>12 min</b><span>${t('k2s')}</span></div>
+  <div class="kpi"><small>${t('k3')}</small><b>4,3 / 5</b><span>${t('k3s')}</span></div>
+  <div class="kpi"><small>${t('k4')}</small><b>2.840</b><span>${t('k4s')}</span></div>
+ </div>
+ <div class="chart"><h3>${t('ch_t')}</h3>${CORR.map(c=>`<div class="bar"><span>${c[0]}</span><span class="track"><i style="width:${c[1]/max*100}%"></i></span><em>${c[1]}</em></div>`).join('')}</div>
+ <div class="label">${t('dims')}</div>
+ <div class="dims">${dims.map(d=>`<div class="dim"><b>${t(d[0])}</b><span class="pill ${d[1]}">${t(d[1]==='g'?'ontrack':'attention')}</span></div>`).join('')}</div>`;
+}
+
+const VIEWS={inicio:home,mapa:mapView,contatos:contacts,alertar:alertView,gestao:panel};
+
+function render(){
+ document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));
+ document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+ document.querySelectorAll('.nav button').forEach(b=>{ if(b.dataset.view===view) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
+ document.documentElement.lang = lang==='pt'?'pt-BR':lang;
+ scr.innerHTML=VIEWS[view]();
+}
+function go(v,opts){
+ if(!VIEWS[v]) v='inicio';
+ view=v; hl=(opts&&opts.hl)||null;
+ if(location.hash.slice(1)!==v){ try{ history.replaceState(null,'','#'+v); }catch(e){ location.hash=v; } }
+ render(); scr.scrollTop=0;
+}
+
+document.querySelector('.nav').addEventListener('click',e=>{ const b=e.target.closest('button[data-view]'); if(b) go(b.dataset.view); });
+document.querySelector('.langs').addEventListener('click',e=>{ const b=e.target.closest('button[data-lang]'); if(!b) return; lang=b.dataset.lang; try{localStorage.setItem('tsa-lang',lang);}catch(err){} render(); });
+scr.addEventListener('click',e=>{
+ const g=e.target.closest('[data-go]'); if(g){ go(g.dataset.go,{hl:g.dataset.hl}); return; }
+ const p=e.target.closest('[data-pin]'); if(p){ sel=+p.dataset.pin; form.place=String(sel); render(); return; }
+ const ty=e.target.closest('[data-type]'); if(ty){ form.type=ty.dataset.type; render(); return; }
+ if(e.target.closest('#again')){ sent=null; form={type:null,place:form.place,desc:''}; render(); }
+});
+scr.addEventListener('keydown',e=>{ const p=e.target.closest('g[data-pin]'); if(p && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); sel=+p.dataset.pin; render(); } });
+scr.addEventListener('input',e=>{ if(e.target.id==='desc') form.desc=e.target.value; });
+scr.addEventListener('change',e=>{ if(e.target.id==='place') form.place=e.target.value; });
+scr.addEventListener('submit',e=>{
+ e.preventDefault(); if(!form.type) return;
+ const d=new Date(); sent={type:form.type,place:form.place,time:d.toLocaleTimeString(lang==='pt'?'pt-BR':lang,{hour:'2-digit',minute:'2-digit'})};
+ render(); scr.scrollTop=0;
+});
+window.addEventListener('hashchange',()=>{ const v=location.hash.slice(1); if(VIEWS[v] && v!==view) go(v); });
+
+const start=location.hash.slice(1);
+go(VIEWS[start]?start:'inicio');
+})();
+</script>
+
+</body>
+</html>
