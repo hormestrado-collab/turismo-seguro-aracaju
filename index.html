@@ -3,307 +3,343 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Turismo Seguro Aracaju</title>
 <meta name="theme-color" content="#0B3D6E">
-<meta name="description" content="Informações de segurança para turistas em Aracaju/SE: mapa, contatos oficiais e alertas. Protótipo.">
+<meta name="description" content="Informações de segurança para turistas em Aracaju/SE: SOS, mapa, contatos oficiais e alertas. Protótipo.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Turismo Seguro">
-<style>html,body{margin:0}body{font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
-<title>Turismo Seguro Aracaju</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Source+Sans+3:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Source+Sans+3:wght@400;500;600;700&display=swap">
 <style>
-/* Layout: no computador, apresentação à esquerda e o app num aparelho à direita; no celular, o app ocupa a tela. Identidade única azul e branco do Plano (sem tema escuro alternativo). */
+/* Layout: SOS central sobre a orla desbotada, barra inferior flutuante em pílula + botão redondo de perfil; no computador o app aparece dentro de um aparelho. */
 :root{
-  color-scheme:light;
   --navy:#0A2A4D; --navy2:#0B3D6E; --ocean:#1E88C8; --sky:#36B4E0; --foam:#7FD3F0;
   --ice:#E6F3FB; --mist:#F3F8FC; --paper:#FFFFFF; --ink:#1B2733; --muted:#5B6B7A; --line:#D3E2EE;
-  --sand:#E7D6B2; --land:#EEF3F7; --alert:#D9473E; --ok:#1F9D63; --warn:#E3A21A;
-  --stage:#DDE9F3;
+  --sos:#D9473E; --sos2:#B8322A; --ok:#1F9D63; --warn:#E3A21A; --stage:#DDE9F3;
   --display:"Montserrat","Segoe UI",system-ui,sans-serif;
   --text:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
 }
 *{box-sizing:border-box}
+html,body{margin:0;height:100%}
 body{background:var(--stage);color:var(--ink);font-family:var(--text);font-size:15px;line-height:1.45}
 button,select,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+[hidden]{display:none!important}
 
-.stage{min-height:100%;display:flex;align-items:center;justify-content:center;gap:56px;padding-block:32px;
-  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
-.intro{max-width:380px;min-width:0}
-.intro .tag{display:inline-block;font:800 11px var(--display);letter-spacing:.18em;text-transform:uppercase;color:var(--navy);background:var(--foam);padding:6px 10px;border-radius:4px}
-.intro h1{font:900 38px/1.05 var(--display);color:var(--navy);margin:16px 0 12px;text-wrap:balance}
-.intro p{color:#33475B;margin:0 0 12px;font-size:16px}
-.intro ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
-.intro li{display:flex;gap:10px;align-items:baseline;font-size:15px;color:#33475B}
-.intro li b{font:800 12px var(--display);color:var(--ocean);min-width:62px}
-.intro .note{margin-top:18px;font-size:13px;color:var(--muted);border-left:3px solid var(--sky);padding-left:10px}
-
-.phone{width:390px;height:800px;background:var(--paper);border-radius:46px;border:12px solid #0E1A28;box-shadow:0 30px 70px rgba(10,42,77,.35);
-  overflow:hidden;display:flex;flex-direction:column;position:relative;flex:none}
-@media (max-width:860px){
-  .stage{padding:0;display:block}
-  .intro{display:none}
-  .phone{width:100%;height:100%;min-height:100%;border:0;border-radius:0;box-shadow:none}
-  .top{padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.stage{min-height:100%;display:flex;align-items:center;justify-content:center;padding:28px 16px}
+.phone{width:390px;height:810px;background:var(--paper);border-radius:46px;border:12px solid #0E1A28;box-shadow:0 30px 70px rgba(10,42,77,.35);overflow:hidden;position:relative;flex:none}
+@media (max-width:640px){
+  .stage{padding:0;display:block;height:100%}
+  .phone{width:100%;height:100%;border:0;border-radius:0;box-shadow:none}
   body{background:var(--paper)}
-  html,body{height:100%}
 }
+.app{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--paper)}
 
-/* cabeçalho do app */
-.top{background:linear-gradient(150deg,#071F3B,var(--navy2) 70%,#0E5A9A);color:#fff;padding:18px 18px 16px;flex:none}
-.top-row{display:flex;align-items:center;gap:10px}
-.mark{width:34px;height:34px;flex:none}
-.app-name{line-height:1.1;min-width:0}
-.app-name b{display:block;font:800 15px var(--display)}
-.app-name span{font:700 10px var(--display);letter-spacing:.2em;color:var(--foam)}
-.langs{margin-left:auto;display:flex;background:rgba(255,255,255,.12);border-radius:20px;padding:3px}
-.langs button{border:0;background:transparent;color:#CFE6F5;font:800 11px var(--display);padding:5px 8px;border-radius:16px}
-.langs button[aria-pressed="true"]{background:#fff;color:var(--navy)}
-.proto{margin-top:12px;font:600 11px var(--display);color:#CFE6F5;display:flex;align-items:center;gap:6px}
-.proto i{width:7px;height:7px;border-radius:50%;background:var(--warn);display:inline-block}
+/* topo */
+.top{flex:none;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 12px) 14px 10px;background:rgba(255,255,255,.88);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);position:relative;z-index:3;border-bottom:1px solid rgba(211,226,238,.7)}
+.brand{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0}
+.brand svg{width:34px;height:34px;flex:none}
+.brand b{display:block;font:800 14px/1.05 var(--display);color:var(--navy)}
+.brand span{display:block;font:800 9.5px var(--display);letter-spacing:.22em;color:var(--ocean)}
+.iconbtn{width:40px;height:40px;border-radius:50%;border:1.6px solid var(--ocean);background:#fff;color:var(--ocean);display:flex;align-items:center;justify-content:center;font:800 16px var(--display)}
+.iconbtn svg{width:20px;height:20px}
+.back{border-color:transparent;color:var(--navy2)}
 
-.screen{flex:1;overflow-y:auto;background:var(--mist);padding:16px 16px 22px}
-.screen h2{font:800 18px/1.2 var(--display);color:var(--navy);margin:2px 0 4px}
+.main{flex:1;overflow-y:auto;position:relative;background:var(--mist)}
+.pad{padding:16px 16px 120px}
+
+/* início (SOS) */
+.home{position:relative;min-height:100%;display:flex;flex-direction:column;align-items:center;padding:0 20px 112px;background:#fff}
+.homeart{position:relative;width:calc(100% + 40px);height:150px;overflow:hidden;flex:none}
+.bgscene{position:absolute;left:0;right:0;bottom:0;width:100%;height:100%;opacity:.3;pointer-events:none}
+.homeart::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,0) 40%,#fff 100%)}
+.greet{text-align:center;margin:-34px 0 26px;position:relative}
+.greet h1{font:800 21px/1.2 var(--display);color:var(--navy);margin:0 0 4px}
+.greet p{margin:0;color:var(--muted);font-size:14.5px}
+.sosbtn{width:184px;height:184px;flex:none;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#EC6A60,var(--sos) 55%,var(--sos2));color:#fff;position:relative;box-shadow:0 16px 36px rgba(217,71,62,.38);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.sosbtn::before,.sosbtn::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:2px solid rgba(217,71,62,.25)}
+.sosbtn::after{inset:-25px;border-color:rgba(217,71,62,.12)}
+.sosbtn b{font:900 50px/1 var(--display);letter-spacing:.04em}
+.sosbtn span{font:700 12px var(--display);opacity:.95;max-width:140px;text-align:center;line-height:1.25}
+@media (prefers-reduced-motion:no-preference){.sosbtn::before{animation:pulse 2.2s ease-out infinite}@keyframes pulse{0%{transform:scale(.92);opacity:1}100%{transform:scale(1.12);opacity:0}}}
+.notice{margin-top:42px;display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;width:100%;max-width:340px;box-shadow:0 6px 16px rgba(10,42,77,.08)}
+.notice i{width:10px;height:10px;border-radius:50%;background:var(--ok);flex:none;box-shadow:0 0 0 4px rgba(31,157,99,.15)}
+.notice b{display:block;font:700 13px var(--display);color:var(--navy)}
+.notice small{color:var(--muted);font-size:12px}
+
+/* barra flutuante */
+.dock{position:absolute;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);display:flex;gap:10px;align-items:center;z-index:4}
+.pill{flex:1;display:grid;grid-template-columns:repeat(3,1fr);background:rgba(230,243,251,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:32px;padding:6px;box-shadow:0 10px 26px rgba(10,42,77,.18)}
+.pill button{border:0;background:none;border-radius:26px;padding:8px 4px 7px;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--navy2);font:700 11.5px var(--display)}
+.pill button svg{width:24px;height:24px}
+.pill button[aria-current="page"]{background:var(--navy2);color:#fff;box-shadow:0 6px 14px rgba(11,61,110,.35)}
+.pill button.sos[aria-current="page"]{background:var(--sos)}
+.me{width:62px;height:62px;border-radius:50%;border:0;background:rgba(230,243,251,.96);color:var(--navy2);box-shadow:0 10px 26px rgba(10,42,77,.18);display:flex;align-items:center;justify-content:center;flex:none}
+.me svg{width:26px;height:26px}
+.me[aria-current="page"]{background:var(--navy2);color:#fff}
+
+/* títulos e blocos */
+h2.t{font:800 19px/1.2 var(--display);color:var(--navy);margin:2px 0 4px}
 .sub{color:var(--muted);font-size:14px;margin:0 0 14px}
 .label{font:800 10.5px var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--ocean);margin:18px 0 8px}
 
-/* barra inferior */
-.nav{flex:none;display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
-.nav button{border:0;background:none;padding:9px 2px 10px;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--muted);font:700 10.5px var(--display)}
-.nav button svg{width:22px;height:22px}
-.nav button[aria-current="page"]{color:var(--navy2)}
-.nav button[aria-current="page"] svg{color:var(--ocean)}
-.nav .sos-tab svg{color:var(--alert)}
-
-/* início */
-.sos{display:flex;align-items:center;gap:14px;width:100%;border:0;border-radius:16px;padding:14px 16px;background:var(--alert);color:#fff;text-align:left;box-shadow:0 8px 18px rgba(217,71,62,.28)}
-.sos .ring{width:48px;height:48px;border-radius:50%;background:#fff;color:var(--alert);display:flex;align-items:center;justify-content:center;font:900 13px var(--display);flex:none}
-.sos b{display:block;font:800 16px var(--display)}
-.sos span{font-size:13px;opacity:.92}
-.status{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:12px}
-.status .dot{width:10px;height:10px;border-radius:50%;background:var(--ok);flex:none;box-shadow:0 0 0 4px rgba(31,157,99,.15)}
-.status b{font:700 14px var(--display);color:var(--navy)}
-.status small{display:block;color:var(--muted);font-size:12.5px}
-.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.qbtn{border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px;text-align:left;display:flex;flex-direction:column;gap:6px;min-width:0}
-.qbtn svg{width:24px;height:24px;color:var(--ocean)}
-.qbtn b{font:700 13.5px var(--display);color:var(--navy)}
-.qbtn span{font-size:12.5px;color:var(--muted)}
-.tips{display:grid;gap:8px}
-.tip{background:#fff;border:1px solid var(--line);border-left:4px solid var(--sky);border-radius:0 12px 12px 0;padding:10px 12px;font-size:14px}
-.tip b{display:block;font:700 13px var(--display);color:var(--navy);margin-bottom:2px}
+/* opções (grade) */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{border:1px solid var(--line);background:#fff;border-radius:18px;padding:14px 12px;text-align:left;display:flex;flex-direction:column;gap:8px;min-width:0;min-height:118px}
+.tile .ic{width:42px;height:42px;border-radius:12px;background:var(--ice);color:var(--ocean);display:flex;align-items:center;justify-content:center}
+.tile .ic svg{width:24px;height:24px}
+.tile.red .ic{background:#FCE9E7;color:var(--sos)}
+.tile b{font:700 14px/1.2 var(--display);color:var(--navy)}
+.tile span{font-size:12.5px;color:var(--muted);line-height:1.3}
 
 /* mapa */
-.mapbox{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.mapbox{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .mapbox svg{display:block;width:100%;height:auto}
-.pin{cursor:pointer}
-.pin circle.halo{fill:var(--sky);opacity:.18}
-.pin.on circle.halo{fill:var(--alert);opacity:.25}
-.pin .b{fill:var(--navy2);stroke:#fff;stroke-width:2}
-.pin.on .b{fill:var(--alert)}
+.pin{cursor:pointer}.pin circle.halo{fill:var(--sky);opacity:.2}.pin.on circle.halo{fill:var(--sos);opacity:.25}
+.pin .b{fill:var(--navy2);stroke:#fff;stroke-width:2}.pin.on .b{fill:var(--sos)}
 .pin text{font:800 9px var(--display);fill:#fff;pointer-events:none}
 .maplegend{font-size:11.5px;color:var(--muted);padding:6px 10px;border-top:1px solid var(--line);background:var(--mist)}
-.placecard{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.placecard{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .placecard header{background:var(--navy2);color:#fff;padding:10px 14px;display:flex;gap:10px;align-items:center}
 .placecard header span{width:24px;height:24px;border-radius:50%;background:var(--foam);color:var(--navy);display:flex;align-items:center;justify-content:center;font:900 12px var(--display);flex:none}
 .placecard header b{font:800 14.5px var(--display)}
-.placecard .pc-body{padding:12px 14px;display:grid;gap:8px}
-.placecard .pc-body p{margin:0}
-.risk{display:inline-flex;align-items:center;gap:6px;font:700 11.5px var(--display);border-radius:20px;padding:4px 10px;width:fit-content}
+.pc-body{padding:12px 14px;display:grid;gap:8px}.pc-body p{margin:0}
+.risk{display:inline-flex;font:700 11.5px var(--display);border-radius:20px;padding:4px 10px;width:fit-content}
 .risk.r1{background:#E4F5EC;color:#14794A}.risk.r2{background:#FDF2DC;color:#8A5B00}
-.placecard .safe{background:var(--ice);border-radius:10px;padding:9px 11px;font-size:13.5px}
-.placecard .safe b{font:700 12px var(--display);color:var(--navy2)}
+.safe{background:var(--ice);border-radius:10px;padding:9px 11px;font-size:13.5px}.safe b{font:700 12px var(--display);color:var(--navy2)}
 .plist{display:grid;gap:6px;margin-top:12px}
 .plist button{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 10px;font:600 13.5px var(--display);color:var(--navy)}
 .plist button span{width:22px;height:22px;border-radius:50%;background:var(--navy2);color:#fff;display:flex;align-items:center;justify-content:center;font:800 11px var(--display);flex:none}
-.plist button[aria-pressed="true"]{border-color:var(--alert)}
-.plist button[aria-pressed="true"] span{background:var(--alert)}
+.plist button[aria-pressed="true"]{border-color:var(--sos)}.plist button[aria-pressed="true"] span{background:var(--sos)}
 
 /* contatos */
 .contacts{display:grid;gap:8px}
 .contact{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
-.contact.hl{border-color:var(--alert);box-shadow:0 0 0 3px rgba(217,71,62,.15)}
-.num{font:900 22px/1 var(--display);color:var(--navy2);min-width:62px;font-variant-numeric:tabular-nums;user-select:all}
-.contact div{flex:1;min-width:0}
-.contact b{display:block;font:700 13.5px var(--display);color:var(--navy)}
-.contact small{color:var(--muted);font-size:12.5px}
+.num{font:900 22px/1 var(--display);color:var(--navy2);min-width:62px;font-variant-numeric:tabular-nums}
+.contact div{flex:1;min-width:0}.contact b{display:block;font:700 13.5px var(--display);color:var(--navy)}.contact small{color:var(--muted);font-size:12.5px}
 .call{border:0;background:var(--ocean);color:#fff;font:800 12px var(--display);padding:9px 12px;border-radius:10px;text-decoration:none;flex:none}
 .info{margin-top:12px;font-size:13px;color:var(--muted);background:#fff;border:1px dashed #9DC3E0;border-radius:12px;padding:10px 12px}
 
 /* alertar */
-.form{display:grid;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
-.form label{font:700 12.5px var(--display);color:var(--navy);display:grid;gap:6px}
+.form{display:grid;gap:12px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px}
+.form label,.flabel{font:700 12.5px var(--display);color:var(--navy);display:grid;gap:6px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips button{border:1px solid var(--line);background:var(--mist);border-radius:20px;padding:6px 11px;font:600 12.5px var(--display);color:var(--navy)}
 .chips button[aria-pressed="true"]{background:var(--navy2);border-color:var(--navy2);color:#fff}
-.form select,.form textarea{border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:var(--mist);font-family:var(--text);font-weight:400;font-size:14px;width:100%}
+.form select,.form textarea,.form input{border:1.6px solid var(--line);border-radius:12px;padding:10px 11px;background:#fff;font-family:var(--text);font-weight:400;font-size:14.5px;width:100%}
+.form select:focus,.form textarea:focus,.form input:focus{border-color:var(--ocean);outline:none}
 .form textarea{min-height:76px;resize:vertical}
-.send{border:0;border-radius:12px;background:var(--navy2);color:#fff;font:800 14px var(--display);padding:12px}
-.send:disabled{opacity:.45;cursor:not-allowed}
-.emerg{display:flex;gap:10px;align-items:center;background:#FCE9E7;color:#8E231C;border-radius:12px;padding:10px 12px;font-size:13.5px;margin-bottom:12px}
-.emerg b{font:900 18px var(--display)}
-.done{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;text-align:left}
-.done .ok{width:44px;height:44px;border-radius:50%;background:#E4F5EC;color:var(--ok);display:flex;align-items:center;justify-content:center;margin-bottom:8px}
-.done h3{font:800 16px var(--display);color:var(--navy);margin:0 0 6px}
-.done p{margin:0 0 8px;font-size:14px}
-.done dl{margin:10px 0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:13.5px}
-.done dt{font:700 12px var(--display);color:var(--muted)}
-.done dd{margin:0}
-.ghost{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;font:700 13px var(--display);color:var(--navy2)}
+.primary{border:0;border-radius:14px;background:var(--navy2);color:#fff;font:800 15px var(--display);padding:13px;width:100%}
+.primary:disabled{opacity:.45;cursor:not-allowed}
+.emerg{display:flex;gap:10px;align-items:center;background:#FCE9E7;color:#8E231C;border-radius:12px;padding:10px 12px;font-size:13.5px;margin-bottom:12px}.emerg b{font:900 18px var(--display)}
+.done{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}
+.okc{width:44px;height:44px;border-radius:50%;background:#E4F5EC;color:var(--ok);display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.done h3{font:800 16px var(--display);color:var(--navy);margin:0 0 6px}.done p{margin:0 0 8px;font-size:14px}
+.done dl{margin:10px 0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:13.5px}.done dt{font:700 12px var(--display);color:var(--muted)}.done dd{margin:0}
+.ghost{border:1.6px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;font:700 13px var(--display);color:var(--navy2)}
 
-/* gestão */
-.example{display:inline-flex;gap:6px;align-items:center;font:700 11px var(--display);color:#8A5B00;background:#FDF2DC;border-radius:20px;padding:4px 10px;margin-bottom:12px}
+/* dicas, gestão, perfil */
+.tips{display:grid;gap:8px}
+.tip{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 12px;font-size:14px;display:flex;gap:10px}
+.tip .ic{width:34px;height:34px;border-radius:10px;background:var(--ice);color:var(--ocean);display:flex;align-items:center;justify-content:center;flex:none}.tip .ic svg{width:20px;height:20px}
+.tip b{display:block;font:700 13.5px var(--display);color:var(--navy);margin-bottom:2px}
+.example{display:inline-flex;font:700 11px var(--display);color:#8A5B00;background:#FDF2DC;border-radius:20px;padding:4px 10px;margin-bottom:12px}
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 12px;min-width:0}
 .kpi small{display:block;font:700 10.5px var(--display);letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
-.kpi b{display:block;font:900 22px/1.15 var(--display);color:var(--navy2);margin-top:4px;font-variant-numeric:tabular-nums}
-.kpi span{font-size:12px;color:var(--muted)}
-.chart{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 12px 8px;margin-top:10px}
-.chart h3{font:700 13px var(--display);color:var(--navy);margin:0 0 8px}
+.kpi b{display:block;font:900 22px/1.15 var(--display);color:var(--navy2);margin-top:4px;font-variant-numeric:tabular-nums}.kpi span{font-size:12px;color:var(--muted)}
+.chart{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 12px 8px;margin-top:10px}.chart h3{font:700 13px var(--display);color:var(--navy);margin:0 0 8px}
 .bar{display:grid;grid-template-columns:110px 1fr 30px;gap:8px;align-items:center;font-size:12.5px;margin-bottom:7px}
-.bar i{display:block;height:10px;border-radius:5px;background:var(--ocean)}
-.bar .track{background:var(--ice);border-radius:5px}
+.bar i{display:block;height:10px;border-radius:5px;background:var(--ocean)}.bar .track{background:var(--ice);border-radius:5px}
 .bar em{font-style:normal;font:700 12px var(--display);color:var(--navy2);text-align:right;font-variant-numeric:tabular-nums}
 .dims{display:grid;gap:6px;margin-top:10px}
-.dim{display:flex;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:13px}
-.dim b{font:700 12.5px var(--display);color:var(--navy)}
-.pill{font:700 11px var(--display);border-radius:20px;padding:3px 9px;white-space:nowrap}
-.pill.g{background:#E4F5EC;color:#14794A}.pill.y{background:#FDF2DC;color:#8A5B00}
-@media (prefers-reduced-motion:no-preference){.screen{scroll-behavior:smooth}.qbtn,.plist button,.chips button{transition:border-color .15s,background .15s}}
+.dim{display:flex;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:13px}.dim b{font:700 12.5px var(--display);color:var(--navy)}
+.pillx{font:700 11px var(--display);border-radius:20px;padding:3px 9px;white-space:nowrap}.pillx.g{background:#E4F5EC;color:#14794A}.pillx.y{background:#FDF2DC;color:#8A5B00}
+.avatar{width:72px;height:72px;border-radius:50%;background:var(--ice);color:var(--ocean);display:flex;align-items:center;justify-content:center;margin:4px auto 10px}.avatar svg{width:36px;height:36px}
+.center{text-align:center}
+.langs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.langs button{border:1.6px solid var(--line);background:#fff;border-radius:12px;padding:10px 6px;font:700 13px var(--display);color:var(--navy)}
+.langs button[aria-pressed="true"]{border-color:var(--navy2);background:var(--navy2);color:#fff}
+.saved{font:700 12.5px var(--display);color:var(--ok);min-height:1.2em}
+
+/* folhas (SOS e ajuda) */
+.sheet-bg{position:absolute;inset:0;background:rgba(7,31,59,.55);z-index:8;display:flex;align-items:flex-end}
+.sheet{background:#fff;width:100%;border-radius:26px 26px 0 0;padding:18px 16px calc(env(safe-area-inset-bottom,0px) + 18px);max-height:88%;overflow-y:auto}
+.sheet .grab{width:44px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 12px}
+.sheet h3{font:800 18px var(--display);color:var(--navy);margin:0 0 4px}
+.big190{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--sos);color:#fff;border-radius:18px;padding:14px 16px;margin:12px 0 10px;text-decoration:none}
+.big190 b{font:900 40px/1 var(--display)}.big190 span{font:700 13px/1.3 var(--display);text-align:right}
+.sheet .contacts .contact{padding:8px 10px}
+.loc{margin-top:10px;width:100%;border:1.6px solid var(--navy2);background:#fff;color:var(--navy2);border-radius:14px;padding:12px;font:800 14px var(--display)}
+.close{margin-top:10px;width:100%;border:0;background:var(--mist);border-radius:14px;padding:12px;font:700 14px var(--display);color:var(--muted)}
+.helpitem{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}.helpitem:last-child{border:0}.helpitem b{font:800 13px var(--display);color:var(--ocean);min-width:62px}
+
+/* abertura e boas-vindas */
+.splash{position:absolute;inset:0;z-index:10;background:linear-gradient(160deg,#071F3B,var(--navy2) 65%,#0E5A9A);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;gap:14px;transition:opacity .4s}
+.splash svg{width:120px;height:120px}
+.splash b{font:900 24px var(--display)}.splash span{font:800 12px var(--display);letter-spacing:.3em;color:var(--foam)}
+.splash small{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 28px);font:600 11px var(--display);color:#CFE6F5;text-align:center;padding:0 24px}
+.splash.out{opacity:0;pointer-events:none}
+.welcome{position:absolute;inset:0;z-index:9;background:#fff;display:flex;flex-direction:column;overflow-y:auto}
+.whero{position:relative;flex:none;height:46%;min-height:300px;background:linear-gradient(160deg,#071F3B,var(--navy2) 65%,#0E5A9A);overflow:hidden;border-radius:0 0 34px 34px}
+.wscene{position:absolute;left:0;right:0;bottom:0;width:100%;height:78%}
+.whero .wbrand{position:absolute;top:calc(env(safe-area-inset-top,0px) + 26px);left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:8px;color:#fff;text-align:center}
+.whero .wbrand svg{width:64px;height:64px}
+.whero .wbrand b{font:900 22px var(--display)}.whero .wbrand span{font:800 11px var(--display);letter-spacing:.3em;color:var(--foam)}
+.wbody{padding:22px 22px calc(env(safe-area-inset-bottom,0px) + 22px);display:flex;flex-direction:column;gap:14px}
+.wbody h2{font:800 19px/1.25 var(--display);color:var(--navy);margin:0;text-align:center}
+.wbody p{margin:0;color:var(--muted);text-align:center;font-size:14.5px}
+.wnote{font-size:12.5px!important;background:var(--mist);border-radius:12px;padding:10px 12px;text-align:left!important}
+@media (prefers-reduced-motion:no-preference){.tile,.plist button,.chips button,.pill button{transition:background .15s,border-color .15s}}
 </style>
 </head>
 <body>
-
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <pattern id="tl" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#2A7CC6"/><rect width="3.2" height="3.2" fill="#3C92D8"/><rect x="3.5" y="3.5" width="3.2" height="3.2" fill="#2369AE"/></pattern>
+  <symbol id="mk" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#0B3D6E"/><circle cx="46" cy="18" r="7" fill="#DDF6FF"/><path d="M11 50V31a10.6 10.6 0 0 1 21.2 0V50h-4.8V31a5.8 5.8 0 0 0-11.6 0V50Z" fill="url(#tl)" stroke="#fff" stroke-width="1.4"/><path d="M29 50V36a8 8 0 0 1 16 0V50h-3.8V36a4.2 4.2 0 0 0-8.4 0V50Z" fill="url(#tl)" stroke="#fff" stroke-width="1.2"/><path d="M0 50c15-2.5 30 2.5 45-.3S60 49 64 50v14H0Z" fill="#7FD3F0"/><path d="M0 53h64v11H0Z" fill="#fff"/></symbol>
+ </defs>
+</svg>
 
 <div class="stage">
-  <section class="intro" aria-label="Sobre o protótipo">
-    <span class="tag">Protótipo navegável</span>
-    <h1>Turismo Seguro Aracaju</h1>
-    <p>Aplicativo previsto no Eixo 4 (Tecnologia e Inovação) do Modelo Estrutural de Plano de Segurança Pública Turística para Aracaju/SE.</p>
-    <ul>
-      <li><b>Início</b>Situação do dia, dicas e acesso rápido</li>
-      <li><b>Mapa</b>Pontos turísticos com orientações de segurança</li>
-      <li><b>Contatos</b>Números oficiais de emergência</li>
-      <li><b>Alertar</b>Comunicação de situações de risco</li>
-      <li><b>Gestão</b>Painel de indicadores agregados do COSEGTUR</li>
-    </ul>
-    <p class="note">Demonstração. Nenhuma informação é enviada e os números do painel são fictícios. O aplicativo não substitui o 190 nem os demais serviços de emergência.</p>
-  </section>
-
-  <div class="phone" id="app">
-    <header class="top">
-      <div class="top-row">
-        <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 44s16-8 16-20V10L24 4 8 10v14c0 12 16 20 16 20z" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M13 25c3.5-2.5 7-2.5 11 0s7.5 2.5 11 0M13 31c3.5-2.5 7-2.5 11 0s7.5 2.5 11 0" fill="none" stroke="#7FD3F0" stroke-width="2.6" stroke-linecap="round"/><circle cx="24" cy="16" r="3.2" fill="#7FD3F0"/></svg>
-        <div class="app-name"><b>Turismo Seguro</b><span>ARACAJU</span></div>
-        <div class="langs" role="group" aria-label="Idioma">
-          <button type="button" data-lang="pt" aria-pressed="true">PT</button>
-          <button type="button" data-lang="en" aria-pressed="false">EN</button>
-          <button type="button" data-lang="es" aria-pressed="false">ES</button>
-        </div>
-      </div>
-      <div class="proto"><i></i><span data-t="proto"></span></div>
-    </header>
-    <main class="screen" id="screen" tabindex="-1"></main>
-    <nav class="nav" aria-label="Navegação do aplicativo">
-      <button type="button" data-view="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span data-t="nav_home"></span></button>
-      <button type="button" data-view="mapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span data-t="nav_map"></span></button>
-      <button type="button" data-view="contatos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span data-t="nav_contacts"></span></button>
-      <button type="button" data-view="alertar" class="sos-tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg><span data-t="nav_alert"></span></button>
-      <button type="button" data-view="gestao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/></svg><span data-t="nav_panel"></span></button>
-    </nav>
+ <div class="phone">
+  <div class="app" id="app">
+   <header class="top">
+    <span id="leftSlot"></span>
+    <div class="brand"><svg><use href="#mk"/></svg><div><b>Turismo Seguro</b><span>ARACAJU</span></div></div>
+    <button class="iconbtn" type="button" id="helpBtn" aria-label="Ajuda">?</button>
+   </header>
+   <main class="main" id="screen" tabindex="-1"></main>
+   <nav class="dock" aria-label="Navegação">
+    <div class="pill">
+     <button type="button" class="sos" data-view="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18v-6a5 5 0 0 1 10 0v6"/><path d="M5 21h14M5 18h14M12 2v2M4.2 5.2l1.4 1.4M19.8 5.2l-1.4 1.4M2 12h1.5M20.5 12H22"/></svg><span data-t="nav_sos"></span></button>
+     <button type="button" data-view="mapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span data-t="nav_map"></span></button>
+     <button type="button" data-view="opcoes"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="9.5" y="3" width="5" height="5" rx="1"/><rect x="16" y="3" width="5" height="5" rx="1"/><rect x="3" y="9.5" width="5" height="5" rx="1"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><rect x="16" y="9.5" width="5" height="5" rx="1"/><rect x="3" y="16" width="5" height="5" rx="1"/><rect x="9.5" y="16" width="5" height="5" rx="1"/><rect x="16" y="16" width="5" height="5" rx="1"/></svg><span data-t="nav_opts"></span></button>
+    </div>
+    <button type="button" class="me" data-view="perfil" aria-label="Meu perfil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button>
+   </nav>
+   <div id="layer"></div>
+   <div class="welcome" id="welcome" hidden></div>
+   <div class="splash" id="splash"><svg><use href="#mk"/></svg><b>Turismo Seguro</b><span>ARACAJU</span><small>Plano de Segurança Pública Turística · Aracaju/SE<br>Protótipo de demonstração</small></div>
   </div>
+ </div>
 </div>
 
 <script>
 (function(){
-const T = {
- pt:{proto:'Protótipo de demonstração',nav_home:'Início',nav_map:'Mapa',nav_contacts:'Contatos',nav_alert:'Alertar',nav_panel:'Gestão',
-  hello:'Bem-vindo a Aracaju',hello_sub:'Informações oficiais para você aproveitar a cidade com tranquilidade.',
-  sos_t:'Emergência',sos_s:'Ver números oficiais e ligar para o 190',
-  status_t:'Orla de Atalaia: movimento intenso hoje à noite',status_s:'Exemplo de aviso preventivo publicado pelo comitê',
-  quick:'Acesso rápido',q_map:'Mapa seguro',q_map_s:'Pontos turísticos e orientações',q_alert:'Comunicar risco',q_alert_s:'Informe uma situação',
-  q_contacts:'Contatos oficiais',q_contacts_s:'Polícia, bombeiros, SAMU',q_panel:'Indicadores',q_panel_s:'Painel do comitê',
-  tips:'Dicas do dia',
-  t1:'Celular e documentos',t1d:'Em áreas cheias, mantenha objetos de valor na frente do corpo e longe de bolsos traseiros.',
-  t2:'Praia com segurança',t2d:'Respeite as bandeiras de sinalização e evite entrar no mar depois de beber.',
-  t3:'Passeios náuticos',t3d:'Embarque só em embarcações regularizadas e use colete salva-vidas.',
-  map_t:'Mapa seguro',map_s:'Toque num ponto para ver orientações de segurança.',map_leg:'Mapa ilustrativo, fora de escala.',
-  risk1:'Movimento tranquilo',risk2:'Atenção redobrada à noite',safe:'Orientação de segurança',
+const T={
+ pt:{nav_sos:'SOS',nav_map:'Mapa',nav_opts:'Opções',
+  hello:'Bem-vindo a Aracaju',hello_s:'Em caso de perigo, toque no botão.',sos_hint:'Toque para pedir ajuda',
+  notice_t:'Orla de Atalaia: movimento intenso hoje à noite',notice_s:'Exemplo de aviso preventivo do comitê',
+  sos_t:'Emergência',sos_s:'Ligue para o serviço que você precisa. Em perigo imediato, ligue 190.',sos_190:'Polícia Militar',sos_loc:'Compartilhar minha localização (simulação)',
+  sos_locd:'Simulação: no app real, sua localização seguiria ao canal definido pelos órgãos.',close:'Fechar',
+  opts_t:'Opções',opts_s:'Tudo o que o app oferece ao visitante.',
+  o_contacts:'Contatos oficiais',o_contacts_s:'Polícia, bombeiros, SAMU',o_alert:'Comunicar risco',o_alert_s:'Informe uma situação',
+  o_tips:'Dicas de segurança',o_tips_s:'Praia, passeios e noite',o_map:'Mapa seguro',o_map_s:'Pontos turísticos',
+  o_panel:'Painel do comitê',o_panel_s:'Indicadores agregados',o_about:'Sobre o app',o_about_s:'O que é este protótipo',
+  map_t:'Mapa seguro',map_s:'Toque num ponto para ver orientações.',map_leg:'Mapa ilustrativo, fora de escala.',risk1:'Movimento tranquilo',risk2:'Atenção redobrada à noite',safe:'Orientação de segurança',
   c_t:'Contatos oficiais',c_s:'Números nacionais de emergência, válidos em todo o Brasil.',call:'Ligar',
   c190:'Polícia Militar',c190s:'Crimes e situações de perigo',c193:'Corpo de Bombeiros',c193s:'Afogamento, incêndio, resgate',c192:'SAMU',c192s:'Urgência médica',
   c153:'Guarda Municipal',c153s:'Espaços e patrimônio municipal',c181:'Disque-Denúncia',c181s:'Denúncia anônima',c180:'Central da Mulher',c180s:'Violência contra a mulher',
   c_info:'Os contatos locais do Plano (policiamento turístico, delegacia especializada e atendimento ao turista) serão incluídos após validação pelos órgãos responsáveis.',
   a_t:'Comunicar situação de risco',a_s:'Ajude o comitê a prevenir ocorrências nos pontos turísticos.',a_emerg:'Em emergência, ligue',
-  a_type:'O que aconteceu?',a_place:'Onde?',a_desc:'Descreva rapidamente (opcional)',a_ph:'Ex.: grupo abordando turistas perto da feirinha',
-  a_send:'Enviar alerta',ty1:'Furto ou roubo',ty2:'Golpe',ty3:'Pessoa perdida',ty4:'Acidente',ty5:'Iluminação ou estrutura',ty6:'Outro',
-  d_t:'Simulação concluída',d_p:'Neste protótipo nada foi enviado. No aplicativo real, o alerta seria encaminhado ao canal definido pelos órgãos responsáveis e contaria nos indicadores do comitê.',
+  a_type:'O que aconteceu?',a_place:'Onde?',a_desc:'Descreva rapidamente (opcional)',a_ph:'Ex.: grupo abordando turistas perto da feirinha',a_send:'Enviar alerta',
+  ty1:'Furto ou roubo',ty2:'Golpe',ty3:'Pessoa perdida',ty4:'Acidente',ty5:'Iluminação ou estrutura',ty6:'Outro',
+  d_t:'Simulação concluída',d_p:'Neste protótipo nada foi enviado. No aplicativo real, o alerta seguiria ao canal definido pelos órgãos responsáveis e contaria nos indicadores do comitê.',
   d_type:'Situação',d_place:'Local',d_when:'Horário',d_new:'Comunicar outra situação',
-  g_t:'Painel de indicadores',g_s:'Dados agregados e anônimos para o COSEGTUR-Aracaju.',g_ex:'Números fictícios de demonstração',
+  tips_t:'Dicas de segurança',tips_s:'Orientações rápidas para aproveitar a cidade.',
+  t1:'Celular e documentos',t1d:'Em áreas cheias, mantenha objetos de valor na frente do corpo.',t2:'Praia com segurança',t2d:'Respeite as bandeiras de sinalização e evite o mar depois de beber.',
+  t3:'Passeios náuticos',t3d:'Embarque só em embarcações regularizadas e use colete.',t4:'À noite',t4d:'Prefira trechos iluminados e chame transporte de dentro do estabelecimento.',
+  t5:'Golpes comuns',t5d:'Desconfie de ofertas de passeio muito baratas e confira a maquininha antes de pagar.',
+  g_t:'Painel do comitê',g_s:'Dados agregados e anônimos para o COSEGTUR-Aracaju.',g_ex:'Números fictícios de demonstração',
   k1:'Alertas no mês',k1s:'via aplicativo',k2:'Tempo de resposta',k2s:'média',k3:'Percepção de segurança',k3s:'nota dos turistas',k4:'Usuários ativos',k4s:'no mês',
   ch_t:'Alertas por corredor turístico',dims:'Cinco dimensões de monitoramento',
-  dm1:'Resultados operacionais',dm2:'Percepção dos usuários',dm3:'Participação dos atores',dm4:'Uso das ferramentas tecnológicas',dm5:'Funcionamento da governança',
-  ontrack:'Dentro da meta',attention:'Em atenção'},
- en:{proto:'Demonstration prototype',nav_home:'Home',nav_map:'Map',nav_contacts:'Contacts',nav_alert:'Report',nav_panel:'Panel',
-  hello:'Welcome to Aracaju',hello_sub:'Official information so you can enjoy the city with peace of mind.',
-  sos_t:'Emergency',sos_s:'See official numbers and call 190',
-  status_t:'Atalaia Beachfront: crowded tonight',status_s:'Example of a preventive notice from the committee',
-  quick:'Quick access',q_map:'Safety map',q_map_s:'Attractions and guidance',q_alert:'Report a risk',q_alert_s:'Tell us what happened',
-  q_contacts:'Official contacts',q_contacts_s:'Police, fire, ambulance',q_panel:'Indicators',q_panel_s:'Committee panel',
-  tips:'Tips for today',
-  t1:'Phone and documents',t1d:'In crowded areas, keep valuables in front of you and out of back pockets.',
-  t2:'Beach safety',t2d:'Follow the warning flags and do not swim after drinking.',
-  t3:'Boat tours',t3d:'Only board licensed boats and wear a life jacket.',
-  map_t:'Safety map',map_s:'Tap a point to see safety guidance.',map_leg:'Illustrative map, not to scale.',
-  risk1:'Calm',risk2:'Extra care at night',safe:'Safety guidance',
+  dm1:'Resultados operacionais',dm2:'Percepção dos usuários',dm3:'Participação dos atores',dm4:'Uso das ferramentas tecnológicas',dm5:'Funcionamento da governança',ontrack:'Dentro da meta',attention:'Em atenção',
+  ab_t:'Sobre o app',ab_p1:'O Turismo Seguro Aracaju é o aplicativo previsto no Eixo 4 (Tecnologia e Inovação) do Modelo Estrutural de Plano de Segurança Pública Turística para Aracaju/SE.',
+  ab_p2:'Este é um protótipo de demonstração: nenhuma informação é enviada e os números do painel são fictícios. O aplicativo não substitui o 190 nem os demais serviços de emergência.',
+  p_t:'Meu perfil',p_s:'Opcional. Fica salvo só neste aparelho.',p_name:'Como podemos te chamar?',p_country:'De onde você vem?',p_lang:'Idioma do app',
+  p_contact:'Contato de emergência (nome e telefone)',p_save:'Salvar',p_saved:'Salvo neste aparelho.',p_visitor:'Visitante',
+  h_t:'Como usar',h1:'Toque no botão vermelho para ver os números de emergência.',h2:'Pontos turísticos com orientações de segurança.',h3:'Contatos, alertas, dicas e painel do comitê.',h4:'Seu nome, idioma e contato de emergência.',
+  w_t:'Sua visita a Aracaju com mais tranquilidade',w_p:'Informações oficiais, mapa seguro e ajuda rápida em português, inglês e espanhol.',w_lang:'Escolha o idioma',w_go:'Começar',
+  w_note:'Protótipo de demonstração. Em emergência real, ligue 190.'},
+ en:{nav_sos:'SOS',nav_map:'Map',nav_opts:'Options',
+  hello:'Welcome to Aracaju',hello_s:'If you are in danger, tap the button.',sos_hint:'Tap to get help',
+  notice_t:'Atalaia Beachfront: crowded tonight',notice_s:'Example of a preventive notice from the committee',
+  sos_t:'Emergency',sos_s:'Call the service you need. In immediate danger, call 190.',sos_190:'Military Police',sos_loc:'Share my location (simulation)',
+  sos_locd:'Simulation: in the real app, your location would go to the channel set by the agencies.',close:'Close',
+  opts_t:'Options',opts_s:'Everything the app offers visitors.',
+  o_contacts:'Official contacts',o_contacts_s:'Police, fire, ambulance',o_alert:'Report a risk',o_alert_s:'Tell us what happened',
+  o_tips:'Safety tips',o_tips_s:'Beach, tours and night',o_map:'Safety map',o_map_s:'Tourist spots',
+  o_panel:'Committee panel',o_panel_s:'Aggregated indicators',o_about:'About the app',o_about_s:'What this prototype is',
+  map_t:'Safety map',map_s:'Tap a point to see guidance.',map_leg:'Illustrative map, not to scale.',risk1:'Calm',risk2:'Extra care at night',safe:'Safety guidance',
   c_t:'Official contacts',c_s:'National emergency numbers, valid across Brazil.',call:'Call',
   c190:'Military Police',c190s:'Crime and danger',c193:'Fire Department',c193s:'Drowning, fire, rescue',c192:'SAMU',c192s:'Medical emergency',
   c153:'Municipal Guard',c153s:'City spaces and property',c181:'Crime Stoppers',c181s:'Anonymous tips',c180:'Women’s Helpline',c180s:'Violence against women',
   c_info:'Local contacts from the Plan (tourist police, specialized police station and tourist assistance) will be added once the agencies validate them.',
   a_t:'Report a risk situation',a_s:'Help the committee prevent incidents at tourist spots.',a_emerg:'In an emergency, call',
-  a_type:'What happened?',a_place:'Where?',a_desc:'Short description (optional)',a_ph:'E.g. group approaching tourists near the craft fair',
-  a_send:'Send report',ty1:'Theft or robbery',ty2:'Scam',ty3:'Lost person',ty4:'Accident',ty5:'Lighting or structure',ty6:'Other',
-  d_t:'Simulation complete',d_p:'Nothing was sent from this prototype. In the real app, the report would go to the channel set by the responsible agencies and count in the committee’s indicators.',
+  a_type:'What happened?',a_place:'Where?',a_desc:'Short description (optional)',a_ph:'E.g. group approaching tourists near the craft fair',a_send:'Send report',
+  ty1:'Theft or robbery',ty2:'Scam',ty3:'Lost person',ty4:'Accident',ty5:'Lighting or structure',ty6:'Other',
+  d_t:'Simulation complete',d_p:'Nothing was sent from this prototype. In the real app, the report would go to the channel set by the agencies and count in the committee’s indicators.',
   d_type:'Situation',d_place:'Place',d_when:'Time',d_new:'Report another situation',
-  g_t:'Indicators panel',g_s:'Aggregated, anonymous data for COSEGTUR-Aracaju.',g_ex:'Fictitious demo figures',
+  tips_t:'Safety tips',tips_s:'Quick guidance to enjoy the city.',
+  t1:'Phone and documents',t1d:'In crowded areas, keep valuables in front of you.',t2:'Beach safety',t2d:'Follow the warning flags and do not swim after drinking.',
+  t3:'Boat tours',t3d:'Only board licensed boats and wear a life jacket.',t4:'At night',t4d:'Stay on well-lit stretches and order rides from inside venues.',
+  t5:'Common scams',t5d:'Be wary of very cheap tour offers and check the card machine before paying.',
+  g_t:'Committee panel',g_s:'Aggregated, anonymous data for COSEGTUR-Aracaju.',g_ex:'Fictitious demo figures',
   k1:'Reports this month',k1s:'through the app',k2:'Response time',k2s:'average',k3:'Perceived safety',k3s:'tourist rating',k4:'Active users',k4s:'this month',
   ch_t:'Reports by tourist corridor',dims:'Five monitoring dimensions',
-  dm1:'Operational results',dm2:'User perception',dm3:'Stakeholder participation',dm4:'Use of technology tools',dm5:'Governance',
-  ontrack:'On target',attention:'Needs attention'},
- es:{proto:'Prototipo de demostración',nav_home:'Inicio',nav_map:'Mapa',nav_contacts:'Contactos',nav_alert:'Alertar',nav_panel:'Gestión',
-  hello:'Bienvenido a Aracaju',hello_sub:'Información oficial para disfrutar la ciudad con tranquilidad.',
-  sos_t:'Emergencia',sos_s:'Ver números oficiales y llamar al 190',
-  status_t:'Orla de Atalaia: mucho movimiento esta noche',status_s:'Ejemplo de aviso preventivo del comité',
-  quick:'Acceso rápido',q_map:'Mapa seguro',q_map_s:'Atractivos y orientaciones',q_alert:'Comunicar riesgo',q_alert_s:'Informe una situación',
-  q_contacts:'Contactos oficiales',q_contacts_s:'Policía, bomberos, SAMU',q_panel:'Indicadores',q_panel_s:'Panel del comité',
-  tips:'Consejos del día',
-  t1:'Celular y documentos',t1d:'En lugares concurridos, lleve los objetos de valor al frente y fuera de los bolsillos traseros.',
-  t2:'Playa segura',t2d:'Respete las banderas de señalización y no entre al mar después de beber.',
-  t3:'Paseos en barco',t3d:'Suba solo a embarcaciones habilitadas y use chaleco salvavidas.',
-  map_t:'Mapa seguro',map_s:'Toque un punto para ver orientaciones de seguridad.',map_leg:'Mapa ilustrativo, sin escala.',
-  risk1:'Movimiento tranquilo',risk2:'Más atención por la noche',safe:'Orientación de seguridad',
+  dm1:'Operational results',dm2:'User perception',dm3:'Stakeholder participation',dm4:'Use of technology tools',dm5:'Governance',ontrack:'On target',attention:'Needs attention',
+  ab_t:'About the app',ab_p1:'Turismo Seguro Aracaju is the app planned in Axis 4 (Technology and Innovation) of the Structural Model of a Tourist Public Safety Plan for Aracaju/SE.',
+  ab_p2:'This is a demonstration prototype: nothing is sent and panel figures are fictitious. The app does not replace 190 or other emergency services.',
+  p_t:'My profile',p_s:'Optional. Saved only on this device.',p_name:'What should we call you?',p_country:'Where are you from?',p_lang:'App language',
+  p_contact:'Emergency contact (name and phone)',p_save:'Save',p_saved:'Saved on this device.',p_visitor:'Visitor',
+  h_t:'How to use',h1:'Tap the red button to see emergency numbers.',h2:'Tourist spots with safety guidance.',h3:'Contacts, reports, tips and committee panel.',h4:'Your name, language and emergency contact.',
+  w_t:'A safer, calmer visit to Aracaju',w_p:'Official information, a safety map and quick help in Portuguese, English and Spanish.',w_lang:'Choose your language',w_go:'Get started',
+  w_note:'Demonstration prototype. In a real emergency, call 190.'},
+ es:{nav_sos:'SOS',nav_map:'Mapa',nav_opts:'Opciones',
+  hello:'Bienvenido a Aracaju',hello_s:'Si está en peligro, toque el botón.',sos_hint:'Toque para pedir ayuda',
+  notice_t:'Orla de Atalaia: mucho movimiento esta noche',notice_s:'Ejemplo de aviso preventivo del comité',
+  sos_t:'Emergencia',sos_s:'Llame al servicio que necesite. En peligro inmediato, llame al 190.',sos_190:'Policía Militar',sos_loc:'Compartir mi ubicación (simulación)',
+  sos_locd:'Simulación: en la app real, su ubicación iría al canal definido por los órganos.',close:'Cerrar',
+  opts_t:'Opciones',opts_s:'Todo lo que la app ofrece al visitante.',
+  o_contacts:'Contactos oficiales',o_contacts_s:'Policía, bomberos, SAMU',o_alert:'Comunicar riesgo',o_alert_s:'Informe una situación',
+  o_tips:'Consejos de seguridad',o_tips_s:'Playa, paseos y noche',o_map:'Mapa seguro',o_map_s:'Puntos turísticos',
+  o_panel:'Panel del comité',o_panel_s:'Indicadores agregados',o_about:'Sobre la app',o_about_s:'Qué es este prototipo',
+  map_t:'Mapa seguro',map_s:'Toque un punto para ver orientaciones.',map_leg:'Mapa ilustrativo, sin escala.',risk1:'Movimiento tranquilo',risk2:'Más atención por la noche',safe:'Orientación de seguridad',
   c_t:'Contactos oficiales',c_s:'Números nacionales de emergencia, válidos en todo Brasil.',call:'Llamar',
   c190:'Policía Militar',c190s:'Delitos y situaciones de peligro',c193:'Bomberos',c193s:'Ahogamiento, incendio, rescate',c192:'SAMU',c192s:'Urgencia médica',
   c153:'Guardia Municipal',c153s:'Espacios y patrimonio municipal',c181:'Disque-Denúncia',c181s:'Denuncia anónima',c180:'Central de la Mujer',c180s:'Violencia contra la mujer',
   c_info:'Los contactos locales del Plan (policía turística, comisaría especializada y atención al turista) se incluirán tras la validación de los órganos responsables.',
   a_t:'Comunicar una situación de riesgo',a_s:'Ayude al comité a prevenir incidentes en los puntos turísticos.',a_emerg:'En emergencia, llame al',
-  a_type:'¿Qué pasó?',a_place:'¿Dónde?',a_desc:'Describa brevemente (opcional)',a_ph:'Ej.: grupo abordando turistas cerca de la feria',
-  a_send:'Enviar alerta',ty1:'Hurto o robo',ty2:'Estafa',ty3:'Persona perdida',ty4:'Accidente',ty5:'Iluminación o estructura',ty6:'Otro',
-  d_t:'Simulación concluida',d_p:'Este prototipo no envió nada. En la aplicación real, la alerta iría al canal definido por los órganos responsables y contaría en los indicadores del comité.',
+  a_type:'¿Qué pasó?',a_place:'¿Dónde?',a_desc:'Describa brevemente (opcional)',a_ph:'Ej.: grupo abordando turistas cerca de la feria',a_send:'Enviar alerta',
+  ty1:'Hurto o robo',ty2:'Estafa',ty3:'Persona perdida',ty4:'Accidente',ty5:'Iluminación o estructura',ty6:'Otro',
+  d_t:'Simulación concluida',d_p:'Este prototipo no envió nada. En la app real, la alerta iría al canal definido por los órganos responsables y contaría en los indicadores del comité.',
   d_type:'Situación',d_place:'Lugar',d_when:'Hora',d_new:'Comunicar otra situación',
-  g_t:'Panel de indicadores',g_s:'Datos agregados y anónimos para el COSEGTUR-Aracaju.',g_ex:'Cifras ficticias de demostración',
-  k1:'Alertas del mes',k1s:'por la aplicación',k2:'Tiempo de respuesta',k2s:'promedio',k3:'Percepción de seguridad',k3s:'nota de los turistas',k4:'Usuarios activos',k4s:'en el mes',
+  tips_t:'Consejos de seguridad',tips_s:'Orientaciones rápidas para disfrutar la ciudad.',
+  t1:'Celular y documentos',t1d:'En lugares concurridos, lleve los objetos de valor al frente.',t2:'Playa segura',t2d:'Respete las banderas y no entre al mar después de beber.',
+  t3:'Paseos en barco',t3d:'Suba solo a embarcaciones habilitadas y use chaleco.',t4:'De noche',t4d:'Prefiera tramos iluminados y pida el transporte desde el local.',
+  t5:'Estafas comunes',t5d:'Desconfíe de paseos muy baratos y revise la máquina de tarjeta antes de pagar.',
+  g_t:'Panel del comité',g_s:'Datos agregados y anónimos para el COSEGTUR-Aracaju.',g_ex:'Cifras ficticias de demostración',
+  k1:'Alertas del mes',k1s:'por la app',k2:'Tiempo de respuesta',k2s:'promedio',k3:'Percepción de seguridad',k3s:'nota de los turistas',k4:'Usuarios activos',k4s:'en el mes',
   ch_t:'Alertas por corredor turístico',dims:'Cinco dimensiones de monitoreo',
-  dm1:'Resultados operativos',dm2:'Percepción de los usuarios',dm3:'Participación de los actores',dm4:'Uso de herramientas tecnológicas',dm5:'Funcionamiento de la gobernanza',
-  ontrack:'Dentro de la meta',attention:'En atención'}
+  dm1:'Resultados operativos',dm2:'Percepción de los usuarios',dm3:'Participación de los actores',dm4:'Uso de herramientas tecnológicas',dm5:'Funcionamiento de la gobernanza',ontrack:'Dentro de la meta',attention:'En atención',
+  ab_t:'Sobre la app',ab_p1:'Turismo Seguro Aracaju es la aplicación prevista en el Eje 4 (Tecnología e Innovación) del Modelo Estructural de Plan de Seguridad Pública Turística para Aracaju/SE.',
+  ab_p2:'Este es un prototipo de demostración: no se envía nada y las cifras del panel son ficticias. La app no sustituye al 190 ni a otros servicios de emergencia.',
+  p_t:'Mi perfil',p_s:'Opcional. Se guarda solo en este dispositivo.',p_name:'¿Cómo te llamamos?',p_country:'¿De dónde vienes?',p_lang:'Idioma de la app',
+  p_contact:'Contacto de emergencia (nombre y teléfono)',p_save:'Guardar',p_saved:'Guardado en este dispositivo.',p_visitor:'Visitante',
+  h_t:'Cómo usar',h1:'Toque el botón rojo para ver los números de emergencia.',h2:'Puntos turísticos con orientaciones de seguridad.',h3:'Contactos, alertas, consejos y panel del comité.',h4:'Su nombre, idioma y contacto de emergencia.',
+  w_t:'Su visita a Aracaju con más tranquilidad',w_p:'Información oficial, mapa seguro y ayuda rápida en portugués, inglés y español.',w_lang:'Elija el idioma',w_go:'Empezar',
+  w_note:'Prototipo de demostración. En una emergencia real, llame al 190.'}
 };
 
-const PLACES = [
+const PLACES=[
  {id:1,x:150,y:62,r:2,name:'Centro Histórico e Ponte do Imperador',
   d:{pt:'Ponte do Imperador, Praça Fausto Cardoso e Palácio Olímpio Campos, às margens do Rio Sergipe.',en:'Emperor’s Pier, Fausto Cardoso Square and Olímpio Campos Palace, on the Sergipe River.',es:'Muelle del Emperador, Plaza Fausto Cardoso y Palacio Olímpio Campos, junto al río Sergipe.'},
   s:{pt:'Prefira circular durante o dia e evite ruas vazias depois que o comércio fecha.',en:'Visit during the day and avoid empty streets after shops close.',es:'Prefiera recorrerlo de día y evite calles vacías cuando cierra el comercio.'}},
@@ -312,7 +348,7 @@ const PLACES = [
   s:{pt:'Atenção a furtos em aglomerações. Pague com cartão ou Pix e guarde o celular.',en:'Watch for pickpockets in crowds. Pay by card or Pix and keep your phone away.',es:'Cuidado con hurtos en aglomeraciones. Pague con tarjeta o Pix y guarde el celular.'}},
  {id:3,x:176,y:40,r:1,name:'Largo da Gente Sergipana',
   d:{pt:'Esculturas gigantes de folguedos sergipanos na beira do rio, ao lado do Museu da Gente Sergipana.',en:'Giant sculptures of Sergipe folk traditions by the river, next to the Museu da Gente Sergipana.',es:'Esculturas gigantes de fiestas populares junto al río, al lado del Museu da Gente Sergipana.'},
-  s:{pt:'Ponto de fotos muito procurado. Fique atento a abordagens de vendedores e pedintes.',en:'Popular photo spot. Stay alert to street sellers approaching you.',es:'Lugar muy buscado para fotos. Atención a vendedores que se acercan.'}},
+  s:{pt:'Ponto de fotos muito procurado. Fique atento a abordagens de vendedores.',en:'Popular photo spot. Stay alert to street sellers approaching you.',es:'Lugar muy buscado para fotos. Atención a vendedores que se acercan.'}},
  {id:4,x:224,y:198,r:2,name:'Orla de Atalaia e Arcos',
   d:{pt:'Calçadão, Arcos da Orla, quadras esportivas, Feirinha de Artesanato e Centro de Cultura e Arte.',en:'Promenade, Beachfront Arches, sports courts, craft fair and arts center.',es:'Paseo marítimo, Arcos de la Orla, canchas, feria de artesanía y centro cultural.'},
   s:{pt:'Use os trechos iluminados à noite e combine um ponto de encontro com o grupo.',en:'Stay on well-lit stretches at night and agree on a meeting point with your group.',es:'Use los tramos iluminados por la noche y acuerde un punto de encuentro con el grupo.'}},
@@ -326,147 +362,389 @@ const PLACES = [
   d:{pt:'Pôr do sol no Rio Vaza-Barris, saída de passeios de catamarã e turismo de natureza.',en:'Sunset on the Vaza-Barris River, catamaran tours and nature tourism.',es:'Puesta de sol en el río Vaza-Barris, paseos en catamarán y turismo de naturaleza.'},
   s:{pt:'Use colete salva-vidas e confira se a embarcação é regularizada antes de embarcar.',en:'Wear a life jacket and check that the boat is licensed before boarding.',es:'Use chaleco salvavidas y confirme que la embarcación esté habilitada.'}}
 ];
-
 const TYPES=['ty1','ty2','ty3','ty4','ty5','ty6'];
 const CORR=[['Orla de Atalaia',38],['Centro e Mercados',27],['Gastronômico e hoteleiro',19],['Orla do Pôr do Sol',9],['Orla Sul',7]];
-const ICON={
- map:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+const NUMS=['190','193','192','153','181','180'];
+const I={
+ phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>',
  alert:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>',
- phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>',
+ shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>',
+ pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
  chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/></svg>',
- check:'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>'
+ info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>',
+ wave:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><circle cx="12" cy="6" r="2"/></svg>',
+ boat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20c2 1 4 1 6 0s4-1 6 0 4 1 6 0"/><path d="M4 16l1.5-5h13L20 16M12 11V3l5 5h-5"/></svg>',
+ moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
+ card:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>',
+ user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
+ check:'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+ back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>'
 };
+const BG=`<svg class="bgscene" aria-hidden="true" viewBox="0 0 800 420" preserveAspectRatio="xMidYMax slice"><defs>
+    <linearGradient id="bgsea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A6FB0"/><stop offset="1" stop-color="#0D4A82"/></linearGradient>
+    <linearGradient id="bgsea2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E9AD3"/><stop offset="1" stop-color="#1A6FB0"/></linearGradient>
+    <linearGradient id="bgriver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B6AA6"/><stop offset="1" stop-color="#0B3D6E"/></linearGradient>
+    <linearGradient id="bgcar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C9D6E2"/></linearGradient>
+    <linearGradient id="bgstone" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F4F6F8"/><stop offset=".7" stop-color="#E3E9EF"/><stop offset="1" stop-color="#BFCBD6"/></linearGradient>
+    <linearGradient id="bgshade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>
+    <linearGradient id="bgwalk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9E4EE"/><stop offset="1" stop-color="#B7C7D6"/></linearGradient>
+    <linearGradient id="bgsand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E7D6B2"/><stop offset="1" stop-color="#CDB487"/></linearGradient>
+    <pattern id="bgtiles" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#2A7CC6"/><rect width="3.2" height="3.2" fill="#3C92D8"/><rect x="3.5" y="3.5" width="3.2" height="3.2" fill="#2369AE"/></pattern>
+    <radialGradient id="bgglowB"><stop offset="0" stop-color="#7FD3F0" stop-opacity=".9"/><stop offset="1" stop-color="#7FD3F0" stop-opacity="0"/></radialGradient>
+    <radialGradient id="bgglowR"><stop offset="0" stop-color="#FF6B5E" stop-opacity=".85"/><stop offset="1" stop-color="#FF6B5E" stop-opacity="0"/></radialGradient>
+    <radialGradient id="bgmoon"><stop offset="0" stop-color="#E9F8FF"/><stop offset=".55" stop-color="#BFEFFF" stop-opacity=".55"/><stop offset="1" stop-color="#7FD3F0" stop-opacity="0"/></radialGradient>
+    <radialGradient id="bglamp"><stop offset="0" stop-color="#FFF4C9" stop-opacity=".9"/><stop offset="1" stop-color="#FFF4C9" stop-opacity="0"/></radialGradient>
+    </defs>
+    <circle cx="640" cy="150" r="120" fill="url(#bgmoon)"/><circle cx="640" cy="150" r="38" fill="#E3F6FF" opacity=".9"/>
+    <g opacity=".55"><rect x="0" y="195" width="30" height="67" fill="#123F6E"/><rect x="13" y="203" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="13" y="215" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="21" y="215" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="13" y="227" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="21" y="227" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="21" y="251" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="35" y="177" width="30" height="85" fill="#123F6E"/><rect x="56" y="185" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="48" y="197" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="40" y="209" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="40" y="221" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="67" y="226" width="36" height="36" fill="#123F6E"/><rect x="72" y="234" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="88" y="234" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="108" y="198" width="36" height="64" fill="#123F6E"/><rect x="113" y="230" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="129" y="242" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="149" y="214" width="36" height="48" fill="#123F6E"/><rect x="154" y="222" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="154" y="234" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="162" y="234" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="178" y="234" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="170" y="246" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="187" y="187" width="42" height="75" fill="#123F6E"/><rect x="216" y="195" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="192" y="207" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="200" y="207" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="208" y="207" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="216" y="207" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="216" y="219" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="192" y="231" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="216" y="231" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="192" y="243" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="200" y="243" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="216" y="243" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="234" y="191" width="42" height="71" fill="#123F6E"/><rect x="255" y="199" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="247" y="211" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="255" y="223" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="263" y="223" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="239" y="235" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="263" y="235" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="239" y="247" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="255" y="247" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="279" y="210" width="42" height="52" fill="#123F6E"/><rect x="292" y="218" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="284" y="230" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="292" y="230" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="284" y="242" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="308" y="242" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="324" y="212" width="30" height="50" fill="#123F6E"/><rect x="345" y="220" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="337" y="232" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="345" y="244" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="359" y="191" width="30" height="71" fill="#123F6E"/><rect x="372" y="199" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="380" y="199" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="380" y="211" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="364" y="223" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="372" y="223" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="380" y="235" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="364" y="247" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="392" y="218" width="36" height="44" fill="#123F6E"/><rect x="405" y="226" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="421" y="226" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="421" y="238" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="405" y="250" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="431" y="199" width="36" height="63" fill="#123F6E"/><rect x="444" y="207" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="452" y="207" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="460" y="219" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="436" y="231" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="460" y="243" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="472" y="179" width="42" height="83" fill="#123F6E"/><rect x="477" y="211" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="485" y="211" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="493" y="211" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="485" y="223" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="477" y="235" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="493" y="235" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="477" y="247" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="485" y="247" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="501" y="247" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="519" y="211" width="24" height="51" fill="#123F6E"/><rect x="524" y="219" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="524" y="243" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="532" y="243" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="545" y="222" width="24" height="40" fill="#123F6E"/><rect x="550" y="230" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="558" y="230" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="558" y="242" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="571" y="192" width="42" height="70" fill="#123F6E"/><rect x="600" y="200" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="592" y="212" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="600" y="212" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="600" y="224" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="576" y="236" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="592" y="236" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="592" y="248" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="600" y="248" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="616" y="195" width="42" height="67" fill="#123F6E"/><rect x="621" y="203" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="629" y="203" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="621" y="215" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="629" y="215" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="629" y="227" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="637" y="239" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="621" y="251" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="645" y="251" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="663" y="203" width="42" height="59" fill="#123F6E"/><rect x="668" y="211" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="676" y="211" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="684" y="211" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="676" y="223" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="684" y="223" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="692" y="223" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="668" y="235" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="668" y="247" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="710" y="190" width="42" height="72" fill="#123F6E"/><rect x="715" y="198" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="723" y="198" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="731" y="210" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="739" y="222" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="723" y="234" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="739" y="234" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="715" y="246" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="739" y="246" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="755" y="230" width="24" height="32" fill="#123F6E"/><rect x="768" y="250" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="784" y="173" width="24" height="89" fill="#123F6E"/><rect x="797" y="193" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="789" y="205" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="789" y="241" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/></g>
+    <path d="M0 262 H800 V300 H0Z" fill="url(#bgsea)"/>
+    <g stroke="#9FE0F5" stroke-width="1.6" opacity=".45"><path d="M40 274 h30 M190 282 h20 M420 276 h40 M600 284 h28 M720 272 h36"/></g>
+    <path d="M0 296 C 200 288, 420 300, 800 290 V312 H0Z" fill="url(#bgsand)"/>
+    <g opacity="0.78"><path d="M240.0 330 V226.0 A46.0 46.0 0 0 1 332.0 226.0 V330 H316.36 V226.0 A30.36 30.36 0 0 0 255.64 226.0 V330Z" fill="url(#bgtiles)"/>
+    <path d="M316.36 330 V226.0 A30.36 30.36 0 0 0 286.0 195.64 L286.0 180.0 A46.0 46.0 0 0 1 332.0 226.0 V330Z" fill="#06213F" opacity=".22"/>
+    <rect x="236.0" y="326" width="23.64" height="6" fill="#0A2A4D" opacity=".35"/><rect x="312.36" y="326" width="23.64" height="6" fill="#0A2A4D" opacity=".35"/></g><g opacity="0.86"><path d="M188.0 330 V206.0 A52.0 52.0 0 0 1 292.0 206.0 V330 H274.32 V206.0 A34.32 34.32 0 0 0 205.68 206.0 V330Z" fill="url(#bgtiles)"/>
+    <path d="M274.32 330 V206.0 A34.32 34.32 0 0 0 240.0 171.68 L240.0 154.0 A52.0 52.0 0 0 1 292.0 206.0 V330Z" fill="#06213F" opacity=".22"/>
+    <rect x="184.0" y="326" width="25.68" height="6" fill="#0A2A4D" opacity=".35"/><rect x="270.32" y="326" width="25.68" height="6" fill="#0A2A4D" opacity=".35"/></g><g opacity="0.93"><path d="M130.0 330 V185.0 A59.0 59.0 0 0 1 248.0 185.0 V330 H227.94 V185.0 A38.94 38.94 0 0 0 150.06 185.0 V330Z" fill="url(#bgtiles)"/>
+    <path d="M227.94 330 V185.0 A38.94 38.94 0 0 0 189.0 146.06 L189.0 126.0 A59.0 59.0 0 0 1 248.0 185.0 V330Z" fill="#06213F" opacity=".22"/>
+    <rect x="126.0" y="326" width="28.060000000000002" height="6" fill="#0A2A4D" opacity=".35"/><rect x="223.94" y="326" width="28.060000000000002" height="6" fill="#0A2A4D" opacity=".35"/></g><g opacity="1"><path d="M70.0 330 V161.0 A67.0 67.0 0 0 1 204.0 161.0 V330 H181.22 V161.0 A44.22 44.22 0 0 0 92.78 161.0 V330Z" fill="url(#bgtiles)"/>
+    <path d="M181.22 330 V161.0 A44.22 44.22 0 0 0 137.0 116.78 L137.0 94.0 A67.0 67.0 0 0 1 204.0 161.0 V330Z" fill="#06213F" opacity=".22"/>
+    <rect x="66.0" y="326" width="30.78" height="6" fill="#0A2A4D" opacity=".35"/><rect x="177.22" y="326" width="30.78" height="6" fill="#0A2A4D" opacity=".35"/></g>
+    <g transform="translate(520 330) scale(0.9 0.9)"><g fill="none" stroke="#0A2A4D" stroke-linecap="round">
+      <path d="M0 0 C 6 -40, 2 -90, 14 -130" stroke-width="7"/>
+      <path d="M2 -20 l6 -2 M3 -45 l6 -2 M4 -70 l6 -2 M7 -95 l6 -2" stroke-width="2" opacity=".5"/>
+      <g stroke-width="4" fill="#0A2A4D">
+        <path d="M14 -130 C 40 -150, 70 -140, 88 -118 C 62 -130, 40 -128, 14 -130Z"/>
+        <path d="M14 -130 C 30 -160, 62 -170, 80 -160 C 56 -156, 34 -146, 14 -130Z"/>
+        <path d="M14 -130 C -6 -160, -40 -166, -60 -150 C -36 -150, -12 -142, 14 -130Z"/>
+        <path d="M14 -130 C -14 -140, -46 -128, -62 -104 C -38 -120, -14 -126, 14 -130Z"/>
+        <path d="M14 -130 C 18 -162, 8 -186, -6 -196 C 4 -176, 10 -156, 14 -130Z"/>
+        <path d="M14 -130 C 44 -128, 60 -104, 62 -84 C 50 -104, 34 -120, 14 -130Z"/>
+      </g><circle cx="14" cy="-128" r="5" fill="#0A2A4D" stroke="none"/></g></g><g transform="translate(600 334) scale(-0.75 0.75)"><g fill="none" stroke="#0A2A4D" stroke-linecap="round">
+      <path d="M0 0 C 6 -40, 2 -90, 14 -130" stroke-width="7"/>
+      <path d="M2 -20 l6 -2 M3 -45 l6 -2 M4 -70 l6 -2 M7 -95 l6 -2" stroke-width="2" opacity=".5"/>
+      <g stroke-width="4" fill="#0A2A4D">
+        <path d="M14 -130 C 40 -150, 70 -140, 88 -118 C 62 -130, 40 -128, 14 -130Z"/>
+        <path d="M14 -130 C 30 -160, 62 -170, 80 -160 C 56 -156, 34 -146, 14 -130Z"/>
+        <path d="M14 -130 C -6 -160, -40 -166, -60 -150 C -36 -150, -12 -142, 14 -130Z"/>
+        <path d="M14 -130 C -14 -140, -46 -128, -62 -104 C -38 -120, -14 -126, 14 -130Z"/>
+        <path d="M14 -130 C 18 -162, 8 -186, -6 -196 C 4 -176, 10 -156, 14 -130Z"/>
+        <path d="M14 -130 C 44 -128, 60 -104, 62 -84 C 50 -104, 34 -120, 14 -130Z"/>
+      </g><circle cx="14" cy="-128" r="5" fill="#0A2A4D" stroke="none"/></g></g><g transform="translate(30 336) scale(-0.8 0.8)"><g fill="none" stroke="#0A2A4D" stroke-linecap="round">
+      <path d="M0 0 C 6 -40, 2 -90, 14 -130" stroke-width="7"/>
+      <path d="M2 -20 l6 -2 M3 -45 l6 -2 M4 -70 l6 -2 M7 -95 l6 -2" stroke-width="2" opacity=".5"/>
+      <g stroke-width="4" fill="#0A2A4D">
+        <path d="M14 -130 C 40 -150, 70 -140, 88 -118 C 62 -130, 40 -128, 14 -130Z"/>
+        <path d="M14 -130 C 30 -160, 62 -170, 80 -160 C 56 -156, 34 -146, 14 -130Z"/>
+        <path d="M14 -130 C -6 -160, -40 -166, -60 -150 C -36 -150, -12 -142, 14 -130Z"/>
+        <path d="M14 -130 C -14 -140, -46 -128, -62 -104 C -38 -120, -14 -126, 14 -130Z"/>
+        <path d="M14 -130 C 18 -162, 8 -186, -6 -196 C 4 -176, 10 -156, 14 -130Z"/>
+        <path d="M14 -130 C 44 -128, 60 -104, 62 -84 C 50 -104, 34 -120, 14 -130Z"/>
+      </g><circle cx="14" cy="-128" r="5" fill="#0A2A4D" stroke="none"/></g></g>
+    <g transform="translate(470 330) scale(0.9 0.9)"><g><rect x="-2" y="-120" width="4" height="120" fill="#5F7080"/><path d="M0 -120 Q0 -130 12 -130" stroke="#5F7080" stroke-width="3" fill="none"/>
+    <path d="M6 -132 h14 l-3 6 h-8z" fill="#5F7080"/><circle cx="13" cy="-122" r="26" fill="url(#bglamp)"/><circle cx="13" cy="-125" r="3" fill="#FFF4C9"/></g></g><g transform="translate(740 330) scale(0.9 0.9)"><g><rect x="-2" y="-120" width="4" height="120" fill="#5F7080"/><path d="M0 -120 Q0 -130 12 -130" stroke="#5F7080" stroke-width="3" fill="none"/>
+    <path d="M6 -132 h14 l-3 6 h-8z" fill="#5F7080"/><circle cx="13" cy="-122" r="26" fill="url(#bglamp)"/><circle cx="13" cy="-125" r="3" fill="#FFF4C9"/></g></g>
+    <path d="M0 326 H800 V346 H0Z" fill="url(#bgwalk)"/>
+    <path d="M0 346 H800 V420 H0Z" fill="#33475B"/>
+    <g stroke="#E6ECF2" stroke-width="3" stroke-dasharray="26 22" opacity=".7"><path d="M0 384 H800"/></g>
+    <g transform="translate(455 344) scale(0.62 0.62)"><g><ellipse cx="0" cy="0" rx="18" ry="3" fill="#000" opacity=".22"/>
+    <path d="M-15 -6 L-3 -6 L-3 -1 L-16 -1Z M3 -6 L15 -6 L16 -1 L3 -1Z" fill="#0E141C"/>
+    <path d="M-9 -42 L-14 -6 L-4 -6 L0 -36 L4 -6 L14 -6 L9 -42Z" fill="#172A40"/>
+    <path d="M-13 -78 Q-14 -60 -12 -42 L12 -42 Q14 -60 13 -78 Q8 -81 0 -81 Q-8 -81 -13 -78Z" fill="#26405F"/>
+    <path d="M-10 -76 L10 -76 L11 -48 L-11 -48Z" fill="#1B2A3C"/><rect x="-8" y="-70" width="6" height="5" rx="1" fill="#2C3E54"/><rect x="2" y="-70" width="6" height="5" rx="1" fill="#2C3E54"/><rect x="-12" y="-46" width="24" height="4" fill="#111A24"/>
+    <path d="M-12 -76 Q-17 -60 -15 -46" stroke="#26405F" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="-15" cy="-44" r="3.4" fill="#B5774C"/>
+    <path d="M12 -76 Q17 -60 15 -46" stroke="#26405F" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="15" cy="-44" r="3.4" fill="#B5774C"/><rect x="-3.5" y="-84" width="7" height="6" fill="#B5774C"/><circle cx="0" cy="-90" r="8.5" fill="#B5774C"/><path d="M-9 -93 Q-9 -103 0 -103 Q9 -103 9 -93Z" fill="#172A40"/><path d="M-3 -94 L14 -93 L13 -91 L-3 -91Z" fill="#172A40"/><rect x="-9.5" y="-95" width="19" height="2.4" fill="#0E1A28"/></g></g><g transform="translate(485 344) scale(0.6 0.6)"><g><ellipse cx="0" cy="0" rx="18" ry="3" fill="#000" opacity=".22"/>
+    <path d="M-15 -6 L-3 -6 L-3 -1 L-16 -1Z M3 -6 L15 -6 L16 -1 L3 -1Z" fill="#0E141C"/>
+    <path d="M-9 -42 L-14 -6 L-4 -6 L0 -36 L4 -6 L14 -6 L9 -42Z" fill="#5B7A99"/>
+    <path d="M-13 -78 Q-14 -60 -12 -42 L12 -42 Q14 -60 13 -78 Q8 -81 0 -81 Q-8 -81 -13 -78Z" fill="#E8B931"/>
+    
+    <path d="M-12 -76 Q-17 -60 -15 -46" stroke="#E8B931" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="-15" cy="-44" r="3.4" fill="#B5774C"/>
+    <path d="M12 -76 Q17 -60 15 -46" stroke="#E8B931" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="15" cy="-44" r="3.4" fill="#B5774C"/><rect x="-3.5" y="-84" width="7" height="6" fill="#B5774C"/><circle cx="0" cy="-90" r="8.5" fill="#B5774C"/><ellipse cx="0" cy="-95" rx="15" ry="3.6" fill="#E7D6B2"/><path d="M-8 -95 Q-8 -106 0 -106 Q8 -106 8 -95Z" fill="#E7D6B2"/><rect x="-8" y="-98" width="16" height="2.4" fill="#1E88C8"/></g></g>
+    <g transform="translate(506 344) scale(0.56 0.56)"><g><ellipse cx="0" cy="0" rx="18" ry="3" fill="#000" opacity=".22"/>
+    <path d="M-15 -6 L-3 -6 L-3 -1 L-16 -1Z M3 -6 L15 -6 L16 -1 L3 -1Z" fill="#0E141C"/>
+    <path d="M-12 -44 L-17 -14 L17 -14 L12 -44Z" fill="#F2F2F2"/><rect x="-7" y="-14" width="4" height="9" fill="#B5774C"/><rect x="3" y="-14" width="4" height="9" fill="#B5774C"/>
+    <path d="M-13 -78 Q-14 -60 -12 -42 L12 -42 Q14 -60 13 -78 Q8 -81 0 -81 Q-8 -81 -13 -78Z" fill="#E07A5F"/>
+    
+    <path d="M-12 -76 Q-17 -60 -15 -46" stroke="#E07A5F" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="-15" cy="-44" r="3.4" fill="#B5774C"/>
+    <path d="M12 -76 Q17 -60 15 -46" stroke="#E07A5F" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="15" cy="-44" r="3.4" fill="#B5774C"/><rect x="-3.5" y="-84" width="7" height="6" fill="#B5774C"/><circle cx="0" cy="-90" r="8.5" fill="#B5774C"/><path d="M-9 -90 Q-10 -101 0 -101 Q10 -101 9 -90 Q5 -96 0 -96 Q-5 -96 -9 -90Z" fill="#3B2416"/></g></g>
+    <g transform="translate(300 404) scale(0.9 0.9)"><g>
+    <ellipse cx="108" cy="2" rx="118" ry="6" fill="#000" opacity=".28"/>
+    <circle cx="112" cy="-104" r="46" fill="url(#bgglowB)"/>
+    <circle cx="142" cy="-104" r="40" fill="url(#bgglowR)"/>
+    <path d="M0 -18 L0 -46 Q1 -56 14 -58 L50 -61 L80 -90 Q86 -96 98 -96 L152 -96 Q164 -96 171 -88 L190 -63 L208 -59 Q220 -56 220 -44 L220 -18 Z" fill="url(#bgcar)"/>
+    <path d="M86 -86 L99 -90 L124 -90 L124 -64 L68 -64 Z" fill="#12324F"/>
+    <path d="M130 -90 L152 -90 Q159 -90 163 -84 L178 -64 L130 -64 Z" fill="#12324F"/>
+    <path d="M92 -88 L104 -88 L84 -66 L74 -66Z" fill="#fff" opacity=".18"/>
+    <rect x="0" y="-44" width="220" height="10" fill="#1565A8"/>
+    <rect x="0" y="-34" width="220" height="3" fill="#36B4E0"/>
+    <path d="M127 -90 V -20 M66 -64 V -20" stroke="#AFC0CF" stroke-width="1.6"/>
+    <path d="M100 -56 c0 0 9 -3.5 9 -10 v-5 l-9 -3 l-9 3 v5 c0 6.5 9 10 9 10z" fill="#0B3D6E"/>
+    <rect x="94" y="-106" width="62" height="9" rx="3" fill="#DCE5ED"/>
+    <rect x="97" y="-105" width="27" height="7" rx="2" fill="#36B4E0"/>
+    <rect x="126" y="-105" width="27" height="7" rx="2" fill="#E2453C"/>
+    <rect x="212" y="-56" width="9" height="7" rx="2" fill="#FFF3C4"/>
+    <rect x="-1" y="-56" width="6" height="8" rx="1.5" fill="#D9473E"/>
+    <rect x="200" y="-30" width="22" height="10" rx="3" fill="#8D9DAC"/>
+    <rect x="-3" y="-30" width="18" height="10" rx="3" fill="#8D9DAC"/>
+    <path d="M24 -18 a22 22 0 0 1 44 0Z M154 -18 a22 22 0 0 1 44 0Z" fill="#9FB0C0"/>
+    <g fill="#1C2430"><circle cx="46" cy="-14" r="17"/><circle cx="176" cy="-14" r="17"/></g>
+    <g fill="#A9B6C3"><circle cx="46" cy="-14" r="8.5"/><circle cx="176" cy="-14" r="8.5"/></g>
+    <g fill="#1C2430"><circle cx="46" cy="-14" r="3"/><circle cx="176" cy="-14" r="3"/></g>
+    </g></g>
+    </svg>`;
+const WELCOME_ART=`<svg class="wscene" aria-hidden="true" viewBox="0 0 800 420" preserveAspectRatio="xMidYMax slice"><defs>
+    <linearGradient id="wlsea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A6FB0"/><stop offset="1" stop-color="#0D4A82"/></linearGradient>
+    <linearGradient id="wlsea2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E9AD3"/><stop offset="1" stop-color="#1A6FB0"/></linearGradient>
+    <linearGradient id="wlriver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B6AA6"/><stop offset="1" stop-color="#0B3D6E"/></linearGradient>
+    <linearGradient id="wlcar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C9D6E2"/></linearGradient>
+    <linearGradient id="wlstone" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F4F6F8"/><stop offset=".7" stop-color="#E3E9EF"/><stop offset="1" stop-color="#BFCBD6"/></linearGradient>
+    <linearGradient id="wlshade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>
+    <linearGradient id="wlwalk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9E4EE"/><stop offset="1" stop-color="#B7C7D6"/></linearGradient>
+    <linearGradient id="wlsand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E7D6B2"/><stop offset="1" stop-color="#CDB487"/></linearGradient>
+    <pattern id="wltiles" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#2A7CC6"/><rect width="3.2" height="3.2" fill="#3C92D8"/><rect x="3.5" y="3.5" width="3.2" height="3.2" fill="#2369AE"/></pattern>
+    <radialGradient id="wlglowB"><stop offset="0" stop-color="#7FD3F0" stop-opacity=".9"/><stop offset="1" stop-color="#7FD3F0" stop-opacity="0"/></radialGradient>
+    <radialGradient id="wlglowR"><stop offset="0" stop-color="#FF6B5E" stop-opacity=".85"/><stop offset="1" stop-color="#FF6B5E" stop-opacity="0"/></radialGradient>
+    <radialGradient id="wlmoon"><stop offset="0" stop-color="#E9F8FF"/><stop offset=".55" stop-color="#BFEFFF" stop-opacity=".55"/><stop offset="1" stop-color="#7FD3F0" stop-opacity="0"/></radialGradient>
+    <radialGradient id="wllamp"><stop offset="0" stop-color="#FFF4C9" stop-opacity=".9"/><stop offset="1" stop-color="#FFF4C9" stop-opacity="0"/></radialGradient>
+    </defs>
+    <circle cx="640" cy="120" r="130" fill="url(#wlmoon)"/><circle cx="640" cy="120" r="42" fill="#E3F6FF" opacity=".92"/>
+    <g opacity=".55"><rect x="0" y="133" width="30" height="99" fill="#123F6E"/><rect x="5" y="141" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="21" y="165" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="21" y="189" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="5" y="201" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="5" y="213" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="21" y="213" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="35" y="164" width="24" height="68" fill="#123F6E"/><rect x="40" y="184" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="61" y="190" width="36" height="42" fill="#123F6E"/><rect x="66" y="198" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="82" y="198" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="90" y="222" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="100" y="167" width="24" height="65" fill="#123F6E"/><rect x="105" y="187" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="105" y="223" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="129" y="166" width="36" height="66" fill="#123F6E"/><rect x="134" y="174" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="134" y="186" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="142" y="186" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="158" y="186" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="150" y="198" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="142" y="210" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="142" y="222" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="150" y="222" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="158" y="222" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="167" y="189" width="24" height="43" fill="#123F6E"/><rect x="180" y="197" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="172" y="209" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="180" y="221" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="193" y="162" width="36" height="70" fill="#123F6E"/><rect x="198" y="170" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="206" y="170" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="222" y="170" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="198" y="194" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="222" y="194" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="198" y="218" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="206" y="218" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="214" y="218" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="234" y="200" width="36" height="32" fill="#123F6E"/><rect x="239" y="208" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="255" y="208" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="239" y="220" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="247" y="220" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="273" y="200" width="42" height="32" fill="#123F6E"/><rect x="294" y="208" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="302" y="208" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="286" y="220" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="302" y="220" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="317" y="155" width="36" height="77" fill="#123F6E"/><rect x="330" y="163" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="346" y="163" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="346" y="175" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="338" y="187" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="346" y="187" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="338" y="199" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="338" y="211" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="330" y="223" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="346" y="223" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="358" y="168" width="42" height="64" fill="#123F6E"/><rect x="363" y="176" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="371" y="176" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="387" y="176" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="379" y="188" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="387" y="188" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="387" y="200" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="363" y="212" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="371" y="212" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="387" y="212" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="403" y="165" width="42" height="67" fill="#123F6E"/><rect x="432" y="173" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="408" y="185" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="432" y="197" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="408" y="221" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="416" y="221" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="424" y="221" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="432" y="221" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="450" y="187" width="36" height="45" fill="#123F6E"/><rect x="463" y="195" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="455" y="219" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="471" y="219" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="479" y="219" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="491" y="135" width="24" height="97" fill="#123F6E"/><rect x="504" y="143" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="504" y="155" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="496" y="167" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="496" y="191" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="504" y="191" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="496" y="203" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="496" y="215" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="504" y="215" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="518" y="202" width="30" height="30" fill="#123F6E"/><rect x="531" y="222" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="553" y="196" width="42" height="36" fill="#123F6E"/><rect x="574" y="204" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="582" y="204" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="558" y="216" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="566" y="216" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="574" y="216" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="600" y="137" width="24" height="95" fill="#123F6E"/><rect x="613" y="145" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="605" y="157" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="613" y="157" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="605" y="181" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="613" y="181" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="605" y="193" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="613" y="193" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="613" y="217" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="626" y="155" width="24" height="77" fill="#123F6E"/><rect x="631" y="187" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="631" y="199" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="639" y="211" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="652" y="175" width="30" height="57" fill="#123F6E"/><rect x="673" y="183" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="665" y="207" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="665" y="219" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="684" y="189" width="42" height="43" fill="#123F6E"/><rect x="705" y="197" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="689" y="209" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="697" y="209" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="713" y="209" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="689" y="221" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="697" y="221" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="713" y="221" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="728" y="187" width="36" height="45" fill="#123F6E"/><rect x="733" y="195" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="741" y="195" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="733" y="207" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="741" y="207" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="749" y="207" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="749" y="219" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="766" y="132" width="24" height="100" fill="#123F6E"/><rect x="771" y="140" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="779" y="152" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="771" y="164" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="779" y="164" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="779" y="188" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="779" y="200" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="779" y="212" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="795" y="150" width="30" height="82" fill="#123F6E"/><rect x="808" y="182" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="808" y="194" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/><rect x="816" y="218" width="3" height="4.5" fill="#7FD3F0" opacity=".5"/></g>
+    <path d="M0 232 H800 V272 H0Z" fill="url(#wlsea)"/>
+    <g stroke="#9FE0F5" stroke-width="1.6" opacity=".45"><path d="M40 244 h30 M190 252 h20 M420 246 h40 M600 254 h28 M720 242 h36"/></g>
+    <path d="M0 266 C 200 258, 420 270, 800 260 V284 H0Z" fill="url(#wlsand)"/>
+    <g opacity="0.78"><path d="M230.0 300 V196.0 A46.0 46.0 0 0 1 322.0 196.0 V300 H306.36 V196.0 A30.36 30.36 0 0 0 245.64 196.0 V300Z" fill="url(#wltiles)"/>
+    <path d="M306.36 300 V196.0 A30.36 30.36 0 0 0 276.0 165.64 L276.0 150.0 A46.0 46.0 0 0 1 322.0 196.0 V300Z" fill="#06213F" opacity=".22"/>
+    <rect x="226.0" y="296" width="23.64" height="6" fill="#0A2A4D" opacity=".35"/><rect x="302.36" y="296" width="23.64" height="6" fill="#0A2A4D" opacity=".35"/></g><g opacity="0.86"><path d="M178.0 300 V176.0 A52.0 52.0 0 0 1 282.0 176.0 V300 H264.32 V176.0 A34.32 34.32 0 0 0 195.68 176.0 V300Z" fill="url(#wltiles)"/>
+    <path d="M264.32 300 V176.0 A34.32 34.32 0 0 0 230.0 141.68 L230.0 124.0 A52.0 52.0 0 0 1 282.0 176.0 V300Z" fill="#06213F" opacity=".22"/>
+    <rect x="174.0" y="296" width="25.68" height="6" fill="#0A2A4D" opacity=".35"/><rect x="260.32" y="296" width="25.68" height="6" fill="#0A2A4D" opacity=".35"/></g><g opacity="0.93"><path d="M120.0 300 V155.0 A59.0 59.0 0 0 1 238.0 155.0 V300 H217.94 V155.0 A38.94 38.94 0 0 0 140.06 155.0 V300Z" fill="url(#wltiles)"/>
+    <path d="M217.94 300 V155.0 A38.94 38.94 0 0 0 179.0 116.06 L179.0 96.0 A59.0 59.0 0 0 1 238.0 155.0 V300Z" fill="#06213F" opacity=".22"/>
+    <rect x="116.0" y="296" width="28.060000000000002" height="6" fill="#0A2A4D" opacity=".35"/><rect x="213.94" y="296" width="28.060000000000002" height="6" fill="#0A2A4D" opacity=".35"/></g><g opacity="1"><path d="M60.0 300 V131.0 A67.0 67.0 0 0 1 194.0 131.0 V300 H171.22 V131.0 A44.22 44.22 0 0 0 82.78 131.0 V300Z" fill="url(#wltiles)"/>
+    <path d="M171.22 300 V131.0 A44.22 44.22 0 0 0 127.0 86.78 L127.0 64.0 A67.0 67.0 0 0 1 194.0 131.0 V300Z" fill="#06213F" opacity=".22"/>
+    <rect x="56.0" y="296" width="30.78" height="6" fill="#0A2A4D" opacity=".35"/><rect x="167.22" y="296" width="30.78" height="6" fill="#0A2A4D" opacity=".35"/></g>
+    <g transform="translate(520 300) scale(0.9 0.9)"><g fill="none" stroke="#0A2A4D" stroke-linecap="round">
+      <path d="M0 0 C 6 -40, 2 -90, 14 -130" stroke-width="7"/>
+      <path d="M2 -20 l6 -2 M3 -45 l6 -2 M4 -70 l6 -2 M7 -95 l6 -2" stroke-width="2" opacity=".5"/>
+      <g stroke-width="4" fill="#0A2A4D">
+        <path d="M14 -130 C 40 -150, 70 -140, 88 -118 C 62 -130, 40 -128, 14 -130Z"/>
+        <path d="M14 -130 C 30 -160, 62 -170, 80 -160 C 56 -156, 34 -146, 14 -130Z"/>
+        <path d="M14 -130 C -6 -160, -40 -166, -60 -150 C -36 -150, -12 -142, 14 -130Z"/>
+        <path d="M14 -130 C -14 -140, -46 -128, -62 -104 C -38 -120, -14 -126, 14 -130Z"/>
+        <path d="M14 -130 C 18 -162, 8 -186, -6 -196 C 4 -176, 10 -156, 14 -130Z"/>
+        <path d="M14 -130 C 44 -128, 60 -104, 62 -84 C 50 -104, 34 -120, 14 -130Z"/>
+      </g><circle cx="14" cy="-128" r="5" fill="#0A2A4D" stroke="none"/></g></g><g transform="translate(600 304) scale(-0.75 0.75)"><g fill="none" stroke="#0A2A4D" stroke-linecap="round">
+      <path d="M0 0 C 6 -40, 2 -90, 14 -130" stroke-width="7"/>
+      <path d="M2 -20 l6 -2 M3 -45 l6 -2 M4 -70 l6 -2 M7 -95 l6 -2" stroke-width="2" opacity=".5"/>
+      <g stroke-width="4" fill="#0A2A4D">
+        <path d="M14 -130 C 40 -150, 70 -140, 88 -118 C 62 -130, 40 -128, 14 -130Z"/>
+        <path d="M14 -130 C 30 -160, 62 -170, 80 -160 C 56 -156, 34 -146, 14 -130Z"/>
+        <path d="M14 -130 C -6 -160, -40 -166, -60 -150 C -36 -150, -12 -142, 14 -130Z"/>
+        <path d="M14 -130 C -14 -140, -46 -128, -62 -104 C -38 -120, -14 -126, 14 -130Z"/>
+        <path d="M14 -130 C 18 -162, 8 -186, -6 -196 C 4 -176, 10 -156, 14 -130Z"/>
+        <path d="M14 -130 C 44 -128, 60 -104, 62 -84 C 50 -104, 34 -120, 14 -130Z"/>
+      </g><circle cx="14" cy="-128" r="5" fill="#0A2A4D" stroke="none"/></g></g><g transform="translate(24 306) scale(-0.8 0.8)"><g fill="none" stroke="#0A2A4D" stroke-linecap="round">
+      <path d="M0 0 C 6 -40, 2 -90, 14 -130" stroke-width="7"/>
+      <path d="M2 -20 l6 -2 M3 -45 l6 -2 M4 -70 l6 -2 M7 -95 l6 -2" stroke-width="2" opacity=".5"/>
+      <g stroke-width="4" fill="#0A2A4D">
+        <path d="M14 -130 C 40 -150, 70 -140, 88 -118 C 62 -130, 40 -128, 14 -130Z"/>
+        <path d="M14 -130 C 30 -160, 62 -170, 80 -160 C 56 -156, 34 -146, 14 -130Z"/>
+        <path d="M14 -130 C -6 -160, -40 -166, -60 -150 C -36 -150, -12 -142, 14 -130Z"/>
+        <path d="M14 -130 C -14 -140, -46 -128, -62 -104 C -38 -120, -14 -126, 14 -130Z"/>
+        <path d="M14 -130 C 18 -162, 8 -186, -6 -196 C 4 -176, 10 -156, 14 -130Z"/>
+        <path d="M14 -130 C 44 -128, 60 -104, 62 -84 C 50 -104, 34 -120, 14 -130Z"/>
+      </g><circle cx="14" cy="-128" r="5" fill="#0A2A4D" stroke="none"/></g></g>
+    <g transform="translate(470 300) scale(0.9 0.9)"><g><rect x="-2" y="-120" width="4" height="120" fill="#5F7080"/><path d="M0 -120 Q0 -130 12 -130" stroke="#5F7080" stroke-width="3" fill="none"/>
+    <path d="M6 -132 h14 l-3 6 h-8z" fill="#5F7080"/><circle cx="13" cy="-122" r="26" fill="url(#wllamp)"/><circle cx="13" cy="-125" r="3" fill="#FFF4C9"/></g></g><g transform="translate(750 300) scale(0.9 0.9)"><g><rect x="-2" y="-120" width="4" height="120" fill="#5F7080"/><path d="M0 -120 Q0 -130 12 -130" stroke="#5F7080" stroke-width="3" fill="none"/>
+    <path d="M6 -132 h14 l-3 6 h-8z" fill="#5F7080"/><circle cx="13" cy="-122" r="26" fill="url(#wllamp)"/><circle cx="13" cy="-125" r="3" fill="#FFF4C9"/></g></g>
+    <path d="M0 296 H800 V316 H0Z" fill="url(#wlwalk)"/>
+    <path d="M0 316 H800 V420 H0Z" fill="#33475B"/>
+    <g stroke="#E6ECF2" stroke-width="3" stroke-dasharray="26 22" opacity=".7"><path d="M0 344 H800"/></g>
+    <g transform="translate(455 314) scale(0.6 0.6)"><g><ellipse cx="0" cy="0" rx="18" ry="3" fill="#000" opacity=".22"/>
+    <path d="M-15 -6 L-3 -6 L-3 -1 L-16 -1Z M3 -6 L15 -6 L16 -1 L3 -1Z" fill="#0E141C"/>
+    <path d="M-9 -42 L-14 -6 L-4 -6 L0 -36 L4 -6 L14 -6 L9 -42Z" fill="#172A40"/>
+    <path d="M-13 -78 Q-14 -60 -12 -42 L12 -42 Q14 -60 13 -78 Q8 -81 0 -81 Q-8 -81 -13 -78Z" fill="#26405F"/>
+    <path d="M-10 -76 L10 -76 L11 -48 L-11 -48Z" fill="#1B2A3C"/><rect x="-8" y="-70" width="6" height="5" rx="1" fill="#2C3E54"/><rect x="2" y="-70" width="6" height="5" rx="1" fill="#2C3E54"/><rect x="-12" y="-46" width="24" height="4" fill="#111A24"/>
+    <path d="M-12 -76 Q-17 -60 -15 -46" stroke="#26405F" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="-15" cy="-44" r="3.4" fill="#B5774C"/>
+    <path d="M12 -76 Q17 -60 15 -46" stroke="#26405F" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="15" cy="-44" r="3.4" fill="#B5774C"/><rect x="-3.5" y="-84" width="7" height="6" fill="#B5774C"/><circle cx="0" cy="-90" r="8.5" fill="#B5774C"/><path d="M-9 -93 Q-9 -103 0 -103 Q9 -103 9 -93Z" fill="#172A40"/><path d="M-3 -94 L14 -93 L13 -91 L-3 -91Z" fill="#172A40"/><rect x="-9.5" y="-95" width="19" height="2.4" fill="#0E1A28"/></g></g><g transform="translate(484 314) scale(0.58 0.58)"><g><ellipse cx="0" cy="0" rx="18" ry="3" fill="#000" opacity=".22"/>
+    <path d="M-15 -6 L-3 -6 L-3 -1 L-16 -1Z M3 -6 L15 -6 L16 -1 L3 -1Z" fill="#0E141C"/>
+    <path d="M-9 -42 L-14 -6 L-4 -6 L0 -36 L4 -6 L14 -6 L9 -42Z" fill="#5B7A99"/>
+    <path d="M-13 -78 Q-14 -60 -12 -42 L12 -42 Q14 -60 13 -78 Q8 -81 0 -81 Q-8 -81 -13 -78Z" fill="#E8B931"/>
+    
+    <path d="M-12 -76 Q-17 -60 -15 -46" stroke="#E8B931" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="-15" cy="-44" r="3.4" fill="#B5774C"/>
+    <path d="M12 -76 Q17 -60 15 -46" stroke="#E8B931" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="15" cy="-44" r="3.4" fill="#B5774C"/><rect x="-3.5" y="-84" width="7" height="6" fill="#B5774C"/><circle cx="0" cy="-90" r="8.5" fill="#B5774C"/><ellipse cx="0" cy="-95" rx="15" ry="3.6" fill="#E7D6B2"/><path d="M-8 -95 Q-8 -106 0 -106 Q8 -106 8 -95Z" fill="#E7D6B2"/><rect x="-8" y="-98" width="16" height="2.4" fill="#1E88C8"/></g></g>
+    <g transform="translate(505 314) scale(0.54 0.54)"><g><ellipse cx="0" cy="0" rx="18" ry="3" fill="#000" opacity=".22"/>
+    <path d="M-15 -6 L-3 -6 L-3 -1 L-16 -1Z M3 -6 L15 -6 L16 -1 L3 -1Z" fill="#0E141C"/>
+    <path d="M-12 -44 L-17 -14 L17 -14 L12 -44Z" fill="#F2F2F2"/><rect x="-7" y="-14" width="4" height="9" fill="#B5774C"/><rect x="3" y="-14" width="4" height="9" fill="#B5774C"/>
+    <path d="M-13 -78 Q-14 -60 -12 -42 L12 -42 Q14 -60 13 -78 Q8 -81 0 -81 Q-8 -81 -13 -78Z" fill="#E07A5F"/>
+    
+    <path d="M-12 -76 Q-17 -60 -15 -46" stroke="#E07A5F" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="-15" cy="-44" r="3.4" fill="#B5774C"/>
+    <path d="M12 -76 Q17 -60 15 -46" stroke="#E07A5F" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="15" cy="-44" r="3.4" fill="#B5774C"/><rect x="-3.5" y="-84" width="7" height="6" fill="#B5774C"/><circle cx="0" cy="-90" r="8.5" fill="#B5774C"/><path d="M-9 -90 Q-10 -101 0 -101 Q10 -101 9 -90 Q5 -96 0 -96 Q-5 -96 -9 -90Z" fill="#3B2416"/></g></g>
+    <g transform="translate(300 372) scale(0.82 0.82)"><g>
+    <ellipse cx="108" cy="2" rx="118" ry="6" fill="#000" opacity=".28"/>
+    <circle cx="112" cy="-104" r="46" fill="url(#wlglowB)"/>
+    <circle cx="142" cy="-104" r="40" fill="url(#wlglowR)"/>
+    <path d="M0 -18 L0 -46 Q1 -56 14 -58 L50 -61 L80 -90 Q86 -96 98 -96 L152 -96 Q164 -96 171 -88 L190 -63 L208 -59 Q220 -56 220 -44 L220 -18 Z" fill="url(#wlcar)"/>
+    <path d="M86 -86 L99 -90 L124 -90 L124 -64 L68 -64 Z" fill="#12324F"/>
+    <path d="M130 -90 L152 -90 Q159 -90 163 -84 L178 -64 L130 -64 Z" fill="#12324F"/>
+    <path d="M92 -88 L104 -88 L84 -66 L74 -66Z" fill="#fff" opacity=".18"/>
+    <rect x="0" y="-44" width="220" height="10" fill="#1565A8"/>
+    <rect x="0" y="-34" width="220" height="3" fill="#36B4E0"/>
+    <path d="M127 -90 V -20 M66 -64 V -20" stroke="#AFC0CF" stroke-width="1.6"/>
+    <path d="M100 -56 c0 0 9 -3.5 9 -10 v-5 l-9 -3 l-9 3 v5 c0 6.5 9 10 9 10z" fill="#0B3D6E"/>
+    <rect x="94" y="-106" width="62" height="9" rx="3" fill="#DCE5ED"/>
+    <rect x="97" y="-105" width="27" height="7" rx="2" fill="#36B4E0"/>
+    <rect x="126" y="-105" width="27" height="7" rx="2" fill="#E2453C"/>
+    <rect x="212" y="-56" width="9" height="7" rx="2" fill="#FFF3C4"/>
+    <rect x="-1" y="-56" width="6" height="8" rx="1.5" fill="#D9473E"/>
+    <rect x="200" y="-30" width="22" height="10" rx="3" fill="#8D9DAC"/>
+    <rect x="-3" y="-30" width="18" height="10" rx="3" fill="#8D9DAC"/>
+    <path d="M24 -18 a22 22 0 0 1 44 0Z M154 -18 a22 22 0 0 1 44 0Z" fill="#9FB0C0"/>
+    <g fill="#1C2430"><circle cx="46" cy="-14" r="17"/><circle cx="176" cy="-14" r="17"/></g>
+    <g fill="#A9B6C3"><circle cx="46" cy="-14" r="8.5"/><circle cx="176" cy="-14" r="8.5"/></g>
+    <g fill="#1C2430"><circle cx="46" cy="-14" r="3"/><circle cx="176" cy="-14" r="3"/></g>
+    </g></g>
+    <path d="M0 372 C 160 360, 330 384, 480 370 S 720 360, 800 370 V420 H0Z" fill="#fff"/>
+    </svg>`;
 
-let lang='pt', view='inicio', sel=4, hl=null, form={type:null,place:'4',desc:''}, sent=null;
-try{ const l=localStorage.getItem('tsa-lang'); if(l && T[l]) lang=l; }catch(e){}
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let lang=store.get('tsa-lang'); if(!T[lang]) lang='pt';
+let profile={}; try{profile=JSON.parse(store.get('tsa-profile')||'{}')||{}}catch(e){profile={}}
+let view='inicio', sel=4, form={type:null,place:'4',desc:''}, sent=null, savedMsg=false;
 const t=k=>T[lang][k]||T.pt[k]||k;
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const scr=document.getElementById('screen');
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const scr=document.getElementById('screen'), layer=document.getElementById('layer');
+const SUB=['contatos','alertar','dicas','gestao','sobre'];
 
 function home(){
- return `<h2>${t('hello')}</h2><p class="sub">${t('hello_sub')}</p>
- <button class="sos" type="button" data-go="contatos" data-hl="190"><span class="ring">SOS</span><span><b>${t('sos_t')}</b><span>${t('sos_s')}</span></span></button>
- <div class="status"><span class="dot"></span><div><b>${t('status_t')}</b><small>${t('status_s')}</small></div></div>
- <div class="label">${t('quick')}</div>
- <div class="quick">
-  <button class="qbtn" type="button" data-go="mapa">${ICON.map}<b>${t('q_map')}</b><span>${t('q_map_s')}</span></button>
-  <button class="qbtn" type="button" data-go="alertar">${ICON.alert}<b>${t('q_alert')}</b><span>${t('q_alert_s')}</span></button>
-  <button class="qbtn" type="button" data-go="contatos">${ICON.phone}<b>${t('q_contacts')}</b><span>${t('q_contacts_s')}</span></button>
-  <button class="qbtn" type="button" data-go="gestao">${ICON.chart}<b>${t('q_panel')}</b><span>${t('q_panel_s')}</span></button>
- </div>
- <div class="label">${t('tips')}</div>
- <div class="tips">${['t1','t2','t3'].map(k=>`<div class="tip"><b>${t(k)}</b>${t(k+'d')}</div>`).join('')}</div>`;
+ const nm=profile.name?`, ${esc(profile.name)}`:'';
+ return `<div class="home"><div class="homeart">${BG}</div>
+  <div class="greet"><h1>${t('hello')}${nm}</h1><p>${t('hello_s')}</p></div>
+  <button class="sosbtn" type="button" id="sos"><b>SOS</b><span>${t('sos_hint')}</span></button>
+  <div class="notice"><i></i><div><b>${t('notice_t')}</b><small>${t('notice_s')}</small></div></div>
+ </div>`;
 }
-
+function tile(v,ic,k,red){return `<button class="tile${red?' red':''}" type="button" data-go="${v}"><span class="ic">${I[ic]}</span><b>${t(k)}</b><span>${t(k+'_s')}</span></button>`}
+function options(){
+ return `<div class="pad"><h2 class="t">${t('opts_t')}</h2><p class="sub">${t('opts_s')}</p><div class="grid">
+  ${tile('contatos','phone','o_contacts')}${tile('alertar','alert','o_alert',true)}${tile('dicas','shield','o_tips')}${tile('mapa','pin','o_map')}${tile('gestao','chart','o_panel')}${tile('sobre','info','o_about')}
+ </div></div>`;
+}
 function mapSvg(){
- const pins=PLACES.map(p=>`<g class="pin${p.id===sel?' on':''}" data-pin="${p.id}" tabindex="0" role="button" aria-label="${esc(p.name)}" transform="translate(${p.x} ${p.y})">
-   <circle class="halo" r="14"/><circle class="b" r="9"/><text text-anchor="middle" y="3.2">${p.id}</text></g>`).join('');
+ const pins=PLACES.map(p=>`<g class="pin${p.id===sel?' on':''}" data-pin="${p.id}" tabindex="0" role="button" aria-label="${esc(p.name)}" transform="translate(${p.x} ${p.y})"><circle class="halo" r="14"/><circle class="b" r="9"/><text text-anchor="middle" y="3.2">${p.id}</text></g>`).join('');
  return `<svg viewBox="0 0 300 410" role="img" aria-label="Mapa ilustrativo de Aracaju">
   <rect width="300" height="410" fill="#BFE3F5"/>
   <path d="M0 0 H168 C 172 30 186 52 196 80 C 206 112 214 150 226 186 C 238 222 246 250 238 286 C 230 322 214 346 196 366 C 180 382 170 392 168 410 H0Z" fill="#EEF3F7"/>
   <path d="M168 0 C 172 30 186 52 196 80 C 206 112 214 150 226 186 C 238 222 246 250 238 286 C 230 322 214 346 196 366 C 180 382 170 392 168 410" fill="none" stroke="#E7D6B2" stroke-width="7"/>
   <path d="M196 0 C 204 30 222 60 236 92 C 250 70 270 40 300 30 V0Z" fill="#EEF3F7" opacity=".85"/>
-  <path d="M0 360 C 60 352 120 366 168 394 L168 410 H0Z" fill="#BFE3F5"/>
-  <path d="M0 360 C 60 352 120 366 168 394" fill="none" stroke="#9FD3EE" stroke-width="2"/>
-  <g font-family="Montserrat,sans-serif" font-weight="700" font-size="8.5" fill="#5B6B7A">
-   <text x="200" y="18" transform="rotate(62 200 18)">Rio Sergipe</text>
-   <text x="252" y="150">Oceano</text><text x="252" y="161">Atlântico</text>
-   <text x="18" y="398">Rio Vaza-Barris</text>
-   <text x="240" y="40" fill="#7B8B9A">Barra dos</text><text x="240" y="50" fill="#7B8B9A">Coqueiros</text>
-  </g>
+  <path d="M0 360 C 60 352 120 366 168 394 L168 410 H0Z" fill="#BFE3F5"/><path d="M0 360 C 60 352 120 366 168 394" fill="none" stroke="#9FD3EE" stroke-width="2"/>
+  <g font-family="Montserrat,sans-serif" font-weight="700" font-size="8.5" fill="#5B6B7A"><text x="200" y="18" transform="rotate(62 200 18)">Rio Sergipe</text><text x="252" y="150">Oceano</text><text x="252" y="161">Atlântico</text><text x="18" y="398">Rio Vaza-Barris</text><text x="240" y="40" fill="#7B8B9A">Barra dos</text><text x="240" y="50" fill="#7B8B9A">Coqueiros</text></g>
   <g fill="#C9D6E2"><rect x="70" y="50" width="40" height="26" rx="3"/><rect x="44" y="120" width="70" height="40" rx="3"/><rect x="110" y="160" width="60" height="40" rx="3"/><rect x="60" y="220" width="80" height="44" rx="3"/></g>
-  <path d="M140 40 C 160 120 190 170 214 210 C 220 250 214 300 190 360" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
-  ${pins}</svg>`;
+  <path d="M140 40 C 160 120 190 170 214 210 C 220 250 214 300 190 360" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>${pins}</svg>`;
 }
 function mapView(){
  const p=PLACES.find(x=>x.id===sel);
- return `<h2>${t('map_t')}</h2><p class="sub">${t('map_s')}</p>
+ return `<div class="pad"><h2 class="t">${t('map_t')}</h2><p class="sub">${t('map_s')}</p>
  <div class="mapbox">${mapSvg()}<div class="maplegend">${t('map_leg')}</div></div>
- <div class="placecard" aria-live="polite"><header><span>${p.id}</span><b>${esc(p.name)}</b></header>
-  <div class="pc-body"><span class="risk r${p.r}">${t(p.r===1?'risk1':'risk2')}</span><p>${p.d[lang]}</p>
-  <div class="safe"><b>${t('safe')}</b><br>${p.s[lang]}</div></div></div>
- <div class="plist">${PLACES.map(x=>`<button type="button" data-pin="${x.id}" aria-pressed="${x.id===sel}"><span>${x.id}</span>${esc(x.name)}</button>`).join('')}</div>`;
+ <div class="placecard" aria-live="polite"><header><span>${p.id}</span><b>${esc(p.name)}</b></header><div class="pc-body"><span class="risk r${p.r}">${t(p.r===1?'risk1':'risk2')}</span><p>${p.d[lang]}</p><div class="safe"><b>${t('safe')}</b><br>${p.s[lang]}</div></div></div>
+ <div class="plist">${PLACES.map(x=>`<button type="button" data-pin="${x.id}" aria-pressed="${x.id===sel}"><span>${x.id}</span>${esc(x.name)}</button>`).join('')}</div></div>`;
 }
-
-function contacts(){
- const L=['190','193','192','153','181','180'];
- return `<h2>${t('c_t')}</h2><p class="sub">${t('c_s')}</p><div class="contacts">${L.map(n=>`<div class="contact${hl===n?' hl':''}"><span class="num">${n}</span><div><b>${t('c'+n)}</b><small>${t('c'+n+'s')}</small></div><a class="call" href="tel:${n}">${t('call')}</a></div>`).join('')}</div>
- <p class="info">${t('c_info')}</p>`;
-}
-
+function contactRows(list){return list.map(n=>`<div class="contact"><span class="num">${n}</span><div><b>${t('c'+n)}</b><small>${t('c'+n+'s')}</small></div><a class="call" href="tel:${n}">${t('call')}</a></div>`).join('')}
+function contacts(){return `<div class="pad"><h2 class="t">${t('c_t')}</h2><p class="sub">${t('c_s')}</p><div class="contacts">${contactRows(NUMS)}</div><p class="info">${t('c_info')}</p></div>`}
 function alertView(){
- if(sent){
-  const p=PLACES.find(x=>String(x.id)===sent.place);
-  return `<div class="emerg"><span>${t('a_emerg')}</span><b>190</b></div><div class="done"><div class="ok">${ICON.check}</div><h3>${t('d_t')}</h3><p>${t('d_p')}</p>
-  <dl><dt>${t('d_type')}</dt><dd>${t(sent.type)}</dd><dt>${t('d_place')}</dt><dd>${esc(p.name)}</dd><dt>${t('d_when')}</dt><dd>${sent.time}</dd></dl>
-  <button class="ghost" type="button" id="again">${t('d_new')}</button></div>`;
- }
- return `<h2>${t('a_t')}</h2><p class="sub">${t('a_s')}</p>
- <div class="emerg"><span>${t('a_emerg')}</span><b>190</b></div>
+ if(sent){const p=PLACES.find(x=>String(x.id)===sent.place);
+  return `<div class="pad"><div class="emerg"><span>${t('a_emerg')}</span><b>190</b></div><div class="done"><div class="okc">${I.check}</div><h3>${t('d_t')}</h3><p>${t('d_p')}</p><dl><dt>${t('d_type')}</dt><dd>${t(sent.type)}</dd><dt>${t('d_place')}</dt><dd>${esc(p.name)}</dd><dt>${t('d_when')}</dt><dd>${sent.time}</dd></dl><button class="ghost" type="button" id="again">${t('d_new')}</button></div></div>`;}
+ return `<div class="pad"><h2 class="t">${t('a_t')}</h2><p class="sub">${t('a_s')}</p><div class="emerg"><span>${t('a_emerg')}</span><b>190</b></div>
  <form class="form" id="f" novalidate>
-  <div role="group" aria-labelledby="tylab"><span id="tylab" style="font:700 12.5px var(--display);color:var(--navy)">${t('a_type')}</span><div class="chips" style="margin-top:6px">${TYPES.map(k=>`<button type="button" data-type="${k}" aria-pressed="${form.type===k}">${t(k)}</button>`).join('')}</div></div>
+  <div class="flabel" role="group" aria-labelledby="tyl"><span id="tyl">${t('a_type')}</span><div class="chips">${TYPES.map(k=>`<button type="button" data-type="${k}" aria-pressed="${form.type===k}">${t(k)}</button>`).join('')}</div></div>
   <label for="place">${t('a_place')}<select id="place">${PLACES.map(p=>`<option value="${p.id}"${String(p.id)===form.place?' selected':''}>${esc(p.name)}</option>`).join('')}</select></label>
   <label for="desc">${t('a_desc')}<textarea id="desc" maxlength="280" placeholder="${esc(t('a_ph'))}">${esc(form.desc)}</textarea></label>
-  <button class="send" type="submit" ${form.type?'':'disabled'}>${t('a_send')}</button>
- </form>`;
+  <button class="primary" type="submit" ${form.type?'':'disabled'}>${t('a_send')}</button></form></div>`;
 }
-
-function panel(){
- const max=Math.max(...CORR.map(c=>c[1]));
- const dims=[['dm1','g'],['dm2','g'],['dm3','y'],['dm4','g'],['dm5','y']];
- return `<h2>${t('g_t')}</h2><p class="sub">${t('g_s')}</p><span class="example">● ${t('g_ex')}</span>
- <div class="kpis">
-  <div class="kpi"><small>${t('k1')}</small><b>100</b><span>${t('k1s')}</span></div>
-  <div class="kpi"><small>${t('k2')}</small><b>12 min</b><span>${t('k2s')}</span></div>
-  <div class="kpi"><small>${t('k3')}</small><b>4,3 / 5</b><span>${t('k3s')}</span></div>
-  <div class="kpi"><small>${t('k4')}</small><b>2.840</b><span>${t('k4s')}</span></div>
- </div>
+function tips(){const L=[['t1','card'],['t2','wave'],['t3','boat'],['t4','moon'],['t5','alert']];
+ return `<div class="pad"><h2 class="t">${t('tips_t')}</h2><p class="sub">${t('tips_s')}</p><div class="tips">${L.map(([k,ic])=>`<div class="tip"><span class="ic">${I[ic]}</span><div><b>${t(k)}</b>${t(k+'d')}</div></div>`).join('')}</div></div>`}
+function panel(){const max=Math.max(...CORR.map(c=>c[1]));const dims=[['dm1','g'],['dm2','g'],['dm3','y'],['dm4','g'],['dm5','y']];
+ return `<div class="pad"><h2 class="t">${t('g_t')}</h2><p class="sub">${t('g_s')}</p><span class="example">● ${t('g_ex')}</span>
+ <div class="kpis"><div class="kpi"><small>${t('k1')}</small><b>100</b><span>${t('k1s')}</span></div><div class="kpi"><small>${t('k2')}</small><b>12 min</b><span>${t('k2s')}</span></div><div class="kpi"><small>${t('k3')}</small><b>4,3 / 5</b><span>${t('k3s')}</span></div><div class="kpi"><small>${t('k4')}</small><b>2.840</b><span>${t('k4s')}</span></div></div>
  <div class="chart"><h3>${t('ch_t')}</h3>${CORR.map(c=>`<div class="bar"><span>${c[0]}</span><span class="track"><i style="width:${c[1]/max*100}%"></i></span><em>${c[1]}</em></div>`).join('')}</div>
- <div class="label">${t('dims')}</div>
- <div class="dims">${dims.map(d=>`<div class="dim"><b>${t(d[0])}</b><span class="pill ${d[1]}">${t(d[1]==='g'?'ontrack':'attention')}</span></div>`).join('')}</div>`;
+ <div class="label">${t('dims')}</div><div class="dims">${dims.map(d=>`<div class="dim"><b>${t(d[0])}</b><span class="pillx ${d[1]}">${t(d[1]==='g'?'ontrack':'attention')}</span></div>`).join('')}</div></div>`}
+function about(){return `<div class="pad"><div class="center"><svg style="width:84px;height:84px"><use href="#mk"/></svg></div><h2 class="t center">${t('ab_t')}</h2><p>${t('ab_p1')}</p><p class="info">${t('ab_p2')}</p></div>`}
+function langButtons(){return `<div class="langs" role="group" aria-label="${esc(t('p_lang'))}">${[['pt','Português'],['en','English'],['es','Español']].map(([k,n])=>`<button type="button" data-lang="${k}" aria-pressed="${lang===k}">${n}</button>`).join('')}</div>`}
+function perfil(){
+ return `<div class="pad"><div class="avatar">${I.user}</div><h2 class="t center">${profile.name?esc(profile.name):t('p_visitor')}</h2><p class="sub center">${t('p_s')}</p>
+ <form class="form" id="pf" novalidate>
+  <label for="pname">${t('p_name')}<input id="pname" maxlength="40" value="${esc(profile.name||'')}" autocomplete="given-name"></label>
+  <label for="pcountry">${t('p_country')}<input id="pcountry" maxlength="40" value="${esc(profile.country||'')}" autocomplete="country-name"></label>
+  <div class="flabel"><span>${t('p_lang')}</span>${langButtons()}</div>
+  <label for="pcontact">${t('p_contact')}<input id="pcontact" maxlength="60" value="${esc(profile.contact||'')}"></label>
+  <button class="primary" type="submit">${t('p_save')}</button><div class="saved" aria-live="polite">${savedMsg?t('p_saved'):''}</div>
+ </form></div>`;
 }
-
-const VIEWS={inicio:home,mapa:mapView,contatos:contacts,alertar:alertView,gestao:panel};
+const VIEWS={inicio:home,mapa:mapView,opcoes:options,perfil:perfil,contatos:contacts,alertar:alertView,dicas:tips,gestao:panel,sobre:about};
 
 function render(){
  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));
- document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
- document.querySelectorAll('.nav button').forEach(b=>{ if(b.dataset.view===view) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
- document.documentElement.lang = lang==='pt'?'pt-BR':lang;
+ document.documentElement.lang=lang==='pt'?'pt-BR':lang;
+ const tab=SUB.includes(view)?'opcoes':view;
+ document.querySelectorAll('.dock [data-view]').forEach(b=>{ if(b.dataset.view===tab) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
+ document.getElementById('leftSlot').innerHTML=SUB.includes(view)?`<button class="iconbtn back" type="button" id="backBtn" aria-label="Voltar">${I.back}</button>`:'';
  scr.innerHTML=VIEWS[view]();
 }
-function go(v,opts){
- if(!VIEWS[v]) v='inicio';
- view=v; hl=(opts&&opts.hl)||null;
- if(location.hash.slice(1)!==v){ try{ history.replaceState(null,'','#'+v); }catch(e){ location.hash=v; } }
- render(); scr.scrollTop=0;
+function go(v){ if(!VIEWS[v]) v='inicio'; view=v; savedMsg=false; if(location.hash.slice(1)!==v){try{history.replaceState(null,'','#'+v)}catch(e){}} render(); scr.scrollTop=0; }
+
+function openSheet(html){ layer.innerHTML=`<div class="sheet-bg" id="sbg"><div class="sheet" role="dialog" aria-modal="true">${html}<button class="close" type="button" data-close>${t('close')}</button></div></div>`; }
+function sosSheet(){ openSheet(`<div class="grab"></div><h3>${t('sos_t')}</h3><p class="sub" style="margin:0">${t('sos_s')}</p>
+ <a class="big190" href="tel:190"><b>190</b><span>${t('sos_190')}<br>${t('call')}</span></a>
+ <div class="contacts">${contactRows(['193','192','153'])}</div>
+ <button class="loc" type="button" id="locBtn">${t('sos_loc')}</button><p class="sub" id="locMsg" style="margin:8px 2px 0" aria-live="polite"></p>`); }
+function helpSheet(){ openSheet(`<div class="grab"></div><h3>${t('h_t')}</h3>
+ <div class="helpitem"><b>SOS</b><span>${t('h1')}</span></div><div class="helpitem"><b>${t('nav_map')}</b><span>${t('h2')}</span></div>
+ <div class="helpitem"><b>${t('nav_opts')}</b><span>${t('h3')}</span></div><div class="helpitem"><b>${t('p_t')}</b><span>${t('h4')}</span></div><p class="info">${t('ab_p2')}</p>`); }
+
+function welcome(){
+ const w=document.getElementById('welcome');
+ w.innerHTML=`<div class="whero">${WELCOME_ART}<div class="wbrand"><svg><use href="#mk"/></svg><b>Turismo Seguro</b><span>ARACAJU</span></div></div>
+ <div class="wbody"><h2>${t('w_t')}</h2><p>${t('w_p')}</p><div class="flabel" style="text-align:center"><span>${t('w_lang')}</span>${langButtons()}</div>
+ <button class="primary" type="button" id="wgo">${t('w_go')}</button><p class="wnote">${t('w_note')}</p></div>`;
+ w.hidden=false;
 }
 
-document.querySelector('.nav').addEventListener('click',e=>{ const b=e.target.closest('button[data-view]'); if(b) go(b.dataset.view); });
-document.querySelector('.langs').addEventListener('click',e=>{ const b=e.target.closest('button[data-lang]'); if(!b) return; lang=b.dataset.lang; try{localStorage.setItem('tsa-lang',lang);}catch(err){} render(); });
-scr.addEventListener('click',e=>{
- const g=e.target.closest('[data-go]'); if(g){ go(g.dataset.go,{hl:g.dataset.hl}); return; }
- const p=e.target.closest('[data-pin]'); if(p){ sel=+p.dataset.pin; form.place=String(sel); render(); return; }
- const ty=e.target.closest('[data-type]'); if(ty){ form.type=ty.dataset.type; render(); return; }
- if(e.target.closest('#again')){ sent=null; form={type:null,place:form.place,desc:''}; render(); }
+document.querySelector('.dock').addEventListener('click',e=>{const b=e.target.closest('[data-view]'); if(b) go(b.dataset.view);});
+document.getElementById('helpBtn').addEventListener('click',helpSheet);
+document.querySelector('.top').addEventListener('click',e=>{ if(e.target.closest('#backBtn')) go('opcoes'); });
+layer.addEventListener('click',e=>{
+ if(e.target.id==='sbg'||e.target.closest('[data-close]')){layer.innerHTML='';return;}
+ if(e.target.closest('#locBtn')){const m=document.getElementById('locMsg'); if(m) m.textContent=t('sos_locd');}
 });
-scr.addEventListener('keydown',e=>{ const p=e.target.closest('g[data-pin]'); if(p && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); sel=+p.dataset.pin; render(); } });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&layer.innerHTML) layer.innerHTML=''; });
+document.getElementById('welcome').addEventListener('click',e=>{
+ const l=e.target.closest('[data-lang]'); if(l){lang=l.dataset.lang; store.set('tsa-lang',lang); welcome(); render(); return;}
+ if(e.target.closest('#wgo')){store.set('tsa-welcomed','1'); document.getElementById('welcome').hidden=true;}
+});
+scr.addEventListener('click',e=>{
+ if(e.target.closest('#sos')){sosSheet();return;}
+ const g=e.target.closest('[data-go]'); if(g){go(g.dataset.go);return;}
+ const p=e.target.closest('[data-pin]'); if(p){sel=+p.dataset.pin; form.place=String(sel); render(); return;}
+ const ty=e.target.closest('[data-type]'); if(ty){form.type=ty.dataset.type; render(); return;}
+ const l=e.target.closest('[data-lang]'); if(l){lang=l.dataset.lang; store.set('tsa-lang',lang); render(); return;}
+ if(e.target.closest('#again')){sent=null; form={type:null,place:form.place,desc:''}; render();}
+});
+scr.addEventListener('keydown',e=>{const p=e.target.closest('g[data-pin]'); if(p&&(e.key==='Enter'||e.key===' ')){e.preventDefault(); sel=+p.dataset.pin; render();}});
 scr.addEventListener('input',e=>{ if(e.target.id==='desc') form.desc=e.target.value; });
 scr.addEventListener('change',e=>{ if(e.target.id==='place') form.place=e.target.value; });
 scr.addEventListener('submit',e=>{
- e.preventDefault(); if(!form.type) return;
- const d=new Date(); sent={type:form.type,place:form.place,time:d.toLocaleTimeString(lang==='pt'?'pt-BR':lang,{hour:'2-digit',minute:'2-digit'})};
- render(); scr.scrollTop=0;
+ e.preventDefault();
+ if(e.target.id==='pf'){profile={name:document.getElementById('pname').value.trim(),country:document.getElementById('pcountry').value.trim(),contact:document.getElementById('pcontact').value.trim()}; store.set('tsa-profile',JSON.stringify(profile)); savedMsg=true; render(); return;}
+ if(!form.type) return;
+ sent={type:form.type,place:form.place,time:new Date().toLocaleTimeString(lang==='pt'?'pt-BR':lang,{hour:'2-digit',minute:'2-digit'})}; render(); scr.scrollTop=0;
 });
-window.addEventListener('hashchange',()=>{ const v=location.hash.slice(1); if(VIEWS[v] && v!==view) go(v); });
+window.addEventListener('hashchange',()=>{const v=location.hash.slice(1); if(VIEWS[v]&&v!==view) go(v);});
 
-const start=location.hash.slice(1);
-go(VIEWS[start]?start:'inicio');
+const start=location.hash.slice(1); go(VIEWS[start]?start:'inicio');
+if(!store.get('tsa-welcomed')) welcome();
+const sp=document.getElementById('splash');
+let seen=false; try{seen=sessionStorage.getItem('tsa-splash')==='1'; sessionStorage.setItem('tsa-splash','1')}catch(e){}
+if(seen) sp.remove(); else setTimeout(()=>{sp.classList.add('out'); setTimeout(()=>sp.remove(),450)},1300);
+
+if('serviceWorker' in navigator){ window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{})); }
 })();
-</script>
-
-<script>
-if('serviceWorker' in navigator){ window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }
 </script>
 </body>
 </html>
